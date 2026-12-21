@@ -341,13 +341,10 @@
   function translatePage(targetLang) {
     if (targetLang === 'en') {
       document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=' + window.location.hostname;
       location.reload();
       return;
     }
     document.cookie = 'googtrans=/en/' + targetLang + '; path=/;';
-    document.cookie = 'googtrans=/en/' + targetLang + '; path=/; domain=' + window.location.hostname;
-    
     const select = document.querySelector('.goog-te-combo');
     if (select) {
       select.value = targetLang;
@@ -355,23 +352,6 @@
     } else {
       location.reload();
     }
-  }
-
-  function filterRules() {
-    const query = document.getElementById('searchInput').value.toLowerCase();
-    const sections = document.querySelectorAll('#rules-container details');
-
-    sections.forEach(sec => {
-      const text = sec.textContent.toLowerCase();
-      if (query === '') {
-        sec.style.display = 'block';
-      } else if (text.includes(query)) {
-        sec.style.display = 'block';
-        sec.open = true;
-      } else {
-        sec.style.display = 'none';
-      }
-    });
   }
 </script>
 <script src="https://google.com"></script>
