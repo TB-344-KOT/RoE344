@@ -133,8 +133,13 @@
   #translation-status { text-align: center; color: var(--muted); font-size: .85rem; margin-bottom: 12px; }
   #translation-status:empty { display: none; }
   .lang-btn[aria-busy="true"] { opacity: .65; }
+  ::highlight(roe-search) { background: #ffe36b; color: #151515; }
+  .search-context { outline: 1px solid #d4af37; outline-offset: 2px; background: rgba(212,175,55,.15); }
+  #search-status { color: var(--muted); font-size: .85rem; margin: -8px 0 12px; }
+  #search-status:empty { display: none; }
   details[hidden] { display: none; }
   .protected-term { unicode-bidi: isolate; direction: ltr; }
+  [dir="rtl"] .search-box { text-align: right; }
   .lang-bar { direction: ltr; }
   .table-scroll { overflow-x: auto; max-width: 100%; }
   [dir="rtl"] details, [dir="rtl"] .search-box { text-align: right; }
@@ -155,7 +160,8 @@
 <div aria-label="Language" class="lang-bar notranslate" id="languageBar" role="group" translate="no"></div>
 <div aria-live="polite" id="translation-status" role="status"></div>
 <noscript>JavaScript is required for translation and search.</noscript>
-<input class="search-box" id="searchInput" oninput="filterRules()" placeholder="🔍 Search rules (e.g. Portal, 50%, Silver, Capitol, KvK)..." type="text"/>
+<input class="search-box" id="searchInput" oninput="filterRules(true)" placeholder="🔍 Search rules (e.g. Portal, 50%, Silver, Capitol, KvK)..." type="text"/>
+<div id="search-status" role="status" aria-live="polite" class="notranslate" translate="no"></div>
 <div id="rules-container">
 <details open="">
 <summary>0. General &amp; Definitions</summary>
@@ -326,7 +332,17 @@
   const status = document.getElementById('translation-status');
   const bar = document.getElementById('languageBar');
   const rules = document.getElementById('rules-container');
-  const original = [...rules.querySelectorAll('details')].map(el => el.textContent);
+  const sections = [...rules.querySelectorAll('details')];
+  const blocks = sections.flatMap((section, i) => [...section.querySelectorAll('summary,p,li,th,td')].map((el,j) => {
+    el.dataset.searchId = `${i}-${j}`;
+    return {section, id: el.dataset.searchId, original: el.textContent,
+      labels: [...el.querySelectorAll('strong,b')].map((label,k) => {
+        label.dataset.searchLabel = `${i}-${j}-${k}`;
+        return {id: label.dataset.searchLabel, original: label.textContent};
+      })};
+  }));
+  const searchInput = document.getElementById('searchInput');
+  try { searchInput.value = sessionStorage.getItem('roe344-search') || ''; } catch (_) {}
   let request = 0, loadFailed = false, widgetStarted = false;
   const combo = () => document.querySelector('#google_translate_element .goog-te-combo');
   function cookieLanguage() {
@@ -416,19 +432,71 @@
     const select = combo();
     if (select && valid(select.value) && !bar.querySelector('[aria-busy="true"]')) mark(select.value);
   }, 1000);
-  function filterRules() {
-    const query = document.getElementById('searchInput').value.trim().toLocaleLowerCase();
-    [...rules.querySelectorAll('details')].forEach((el, i) => {
-      const match = (el.textContent + ' ' + (original[i] || '')).toLocaleLowerCase().includes(query);
-      el.hidden = !match;
-      if (query && match) el.open = true;
-    });
+  const normalize = value => value.toLocaleLowerCase();
+  function occurrences(value, query) {
+    const result = []; let start = 0, index;
+    while ((index = normalize(value).indexOf(query, start)) !== -1) {
+      result.push(index); start = index + query.length;
+    }
+    return result;
+  }
+  function addRanges(el, query, ranges) {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = []; let node, offset = 0;
+    while ((node = walker.nextNode())) {
+      nodes.push({node, start:offset, end:offset+node.length}); offset += node.length;
+    }
+    const value = nodes.map(n => n.node.data).join('');
+    const hits = occurrences(value, query);
+    for (const index of hits) {
+      const first = nodes.find(n => n.end > index);
+      const last = nodes.find(n => n.end >= index + query.length);
+      if (!first || !last) continue;
+      const range = document.createRange();
+      range.setStart(first.node,index-first.start);
+      range.setEnd(last.node,index+query.length-last.start); ranges.push(range);
+    }
+    return hits.length;
+  }
+  let previousQuery = '';
+  function filterRules(userInput = false) {
+    const query = normalize(searchInput.value.trim());
+    try { sessionStorage.setItem('roe344-search',searchInput.value); } catch (_) {}
+    rules.querySelectorAll('.search-context').forEach(el => el.classList.remove('search-context'));
+    const ranges = [], matched = new Set(); let count = 0;
+    const supportsRanges = !!(window.CSS && CSS.highlights && window.Highlight);
+    if (supportsRanges) CSS.highlights.delete('roe-search');
+    if (query) for (const block of blocks) {
+      const el = rules.querySelector(`[data-search-id="${block.id}"]`);
+      if (!el) continue;
+      const sourceHits = occurrences(block.original,query).length;
+      const visibleHits = addRanges(el,query,ranges);
+      if (!sourceHits && !visibleHits) continue;
+      matched.add(block.section); count += Math.max(sourceHits,visibleHits);
+      let mapped = 0;
+      if (sourceHits > visibleHits) for (const label of block.labels) {
+        if (!occurrences(label.original,query).length) continue;
+        const target = el.querySelector(`[data-search-label="${label.id}"]`);
+        if (target && !occurrences(target.textContent,query).length) {
+          const range = document.createRange(); range.selectNodeContents(target); ranges.push(range); mapped++;
+        }
+      }
+      if (!supportsRanges || sourceHits > visibleHits + mapped) el.classList.add('search-context');
+    }
+    if (supportsRanges && ranges.length) CSS.highlights.set('roe-search',new Highlight(...ranges));
+    for (const section of sections) {
+      section.hidden = !!query && !matched.has(section);
+      if (query && matched.has(section) && (userInput && query !== previousQuery || !previousQuery)) section.open = true;
+    }
+    document.getElementById('search-status').textContent = query ? `${count} matches · ${matched.size} / ${sections.length} sections` : '';
+    previousQuery = query;
   }
   let filterTimer;
   new MutationObserver(() => {
-    if (!document.getElementById('searchInput').value.trim()) return;
-    clearTimeout(filterTimer); filterTimer = setTimeout(filterRules, 150);
+    if (!searchInput.value.trim()) return;
+    clearTimeout(filterTimer); filterTimer = setTimeout(() => filterRules(),150);
   }).observe(rules, {childList:true, characterData:true, subtree:true});
+  filterRules();
   const script = document.createElement('script');
   script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
   script.async = true;
