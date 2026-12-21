@@ -339,12 +339,21 @@
   }
 
   function translatePage(targetLang) {
+    if (targetLang === 'en') {
+      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=' + window.location.hostname;
+      location.reload();
+      return;
+    }
+    document.cookie = 'googtrans=/en/' + targetLang + '; path=/;';
+    document.cookie = 'googtrans=/en/' + targetLang + '; path=/; domain=' + window.location.hostname;
+    
     const select = document.querySelector('.goog-te-combo');
     if (select) {
       select.value = targetLang;
       select.dispatchEvent(new Event('change'));
     } else {
-      alert('Translator is still loading or blocked by browser shield. Please disable adblocker for this page.');
+      location.reload();
     }
   }
 
@@ -365,7 +374,7 @@
     });
   }
 </script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script src="https://google.com"></script>
 
 </body>
 </html>
