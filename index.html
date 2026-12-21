@@ -327,7 +327,8 @@
     ['pt', '🇵🇹 PT', 'Português'], ['tr', '🇹🇷 TR', 'Türkçe'],
     ['it', '🇮🇹 IT', 'Italiano'], ['el', '🇬🇷 EL', 'Ελληνικά'],
     ['pl', '🇵🇱 PL', 'Polski'], ['nl', '🇳🇱 NL', 'Nederlands'],
-    ['ar', '🇸🇦 AR', 'العربية'], ['ro', '🇷🇴 RO', 'Română']
+    ['ar', '🇸🇦 AR', 'العربية'], ['ro', '🇷🇴 RO', 'Română'],
+    ['ms', '🇲🇾 MS', 'Bahasa Melayu']
   ];
   const valid = code => languages.some(item => item[0] === code);
   const status = document.getElementById('translation-status');
@@ -463,7 +464,7 @@
       }
     }
   }
-  const statusWords = {en:['match','matches','sections'],de:['Treffer','Treffer','Abschnitte'],fr:['résultat','résultats','sections'],ru:['совпадение','совпадений','разделов'],uk:['збіг','збігів','розділів'],es:['coincidencia','coincidencias','secciones'],pt:['resultado','resultados','seções'],tr:['eşleşme','eşleşme','bölüm'],it:['risultato','risultati','sezioni'],el:['αποτέλεσμα','αποτελέσματα','ενότητες'],pl:['wynik','wyniki','sekcji'],nl:['treffer','treffers','secties'],ar:['نتيجة','نتائج','أقسام'],ro:['rezultat','rezultate','secțiuni']};
+  const statusWords = {en:['match','matches','sections'],de:['Treffer','Treffer','Abschnitte'],fr:['résultat','résultats','sections'],ru:['совпадение','совпадений','разделов'],uk:['збіг','збігів','розділів'],es:['coincidencia','coincidencias','secciones'],pt:['resultado','resultados','seções'],tr:['eşleşme','eşleşme','bölüm'],it:['risultato','risultati','sezioni'],el:['αποτέλεσμα','αποτελέσματα','ενότητες'],pl:['wynik','wyniki','sekcji'],nl:['treffer','treffers','secties'],ar:['نتيجة','نتائج','أقسام'],ro:['rezultat','rezultate','secțiuni'],ms:['padanan','padanan','bahagian']};
   function occurrences(value, query) {
     const result = []; let start = 0, index;
     while ((index = normalize(value).indexOf(query, start)) !== -1) {
