@@ -91,12 +91,12 @@
     cursor: pointer;
     color: var(--accent);
     list-style: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    display: block;
+    position: relative;
+    padding-inline-end: 1.8em;
   }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "＋"; font-size: 1.1rem; color: var(--muted); }
+  summary::after { position:absolute; inset-inline-end:0; top:0; content: "＋"; font-size: 1.1rem; color: var(--muted); }
   details[open] summary::after { content: "－"; }
   details[open] summary {
     margin-bottom: 12px;
@@ -138,6 +138,7 @@
   #search-status { color: var(--muted); font-size: .85rem; margin: -8px 0 12px; }
   #search-status:empty { display: none; }
   details[hidden] { display: none; }
+  #google_translate_element { position:absolute !important; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
   .protected-term { unicode-bidi: isolate; direction: ltr; }
   [dir="rtl"] .search-box { text-align: right; }
   .lang-bar { direction: ltr; }
@@ -343,6 +344,7 @@
   }));
   const searchInput = document.getElementById('searchInput');
   try { searchInput.value = sessionStorage.getItem('roe344-search') || ''; } catch (_) {}
+  let activeLanguage = 'en', pendingLanguage = null;
   let request = 0, loadFailed = false, widgetStarted = false;
   const combo = () => document.querySelector('#google_translate_element .goog-te-combo');
   function cookieLanguage() {
@@ -351,6 +353,7 @@
   }
   function mark(code, busy = false) {
     if (!busy) {
+      activeLanguage = code;
       document.querySelector('.container').dir = code === 'ar' ? 'rtl' : 'ltr';
       document.querySelector('.container').lang = code;
     }
@@ -397,10 +400,13 @@
   function translatePage(code) {
     if (!valid(code)) return;
     const id = ++request;
+    captureTranslations();
     saveLanguage(code);
     if (code === 'en') {
       clearTranslationCookies(); location.reload(); return;
     }
+    pendingLanguage = code;
+    sections.forEach(section => section.hidden = false);
     mark(code, true);
     status.textContent = 'Loading Google Translate…';
     const deadline = Date.now() + 15000;
@@ -413,13 +419,14 @@
         select.value = code;
         select.dispatchEvent(new Event('change', {bubbles:true}));
         mark(code); status.textContent = '';
+        setTimeout(() => { if (id === request) { pendingLanguage = null; captureTranslations(); filterRules(); } }, 1800);
         // A selected language is not proof that Google's network request succeeded.
         setTimeout(() => {
           if (id === request && !document.documentElement.classList.contains('translated-ltr') && !document.documentElement.classList.contains('translated-rtl'))
             status.textContent = 'If translation is missing, check whether Google Translate requests are blocked.';
         }, 8000);
       } else if (loadFailed || Date.now() >= deadline) {
-        mark(cookieLanguage());
+        pendingLanguage = null; mark(cookieLanguage());
         status.textContent = 'Google Translate is unavailable. Check your browser/network filters, then reload and try again.';
       } else setTimeout(apply, 200);
     }
@@ -432,7 +439,31 @@
     const select = combo();
     if (select && valid(select.value) && !bar.querySelector('[aria-busy="true"]')) mark(select.value);
   }, 1000);
-  const normalize = value => value.toLocaleLowerCase();
+  const normalize = value => value.normalize('NFC').toLocaleLowerCase();
+  const cacheKey = 'roe344-index-v2-' + blocks.map(b => b.original).join('').length;
+  let translated = {};
+  try { translated = JSON.parse(localStorage.getItem(cacheKey) || '{}'); } catch (_) {}
+  const aliases = [['outlaw','geächtet','geachtet']];
+  function captureTranslations() {
+    if (activeLanguage === 'en' || pendingLanguage || !document.documentElement.classList.contains('translated-ltr') && !document.documentElement.classList.contains('translated-rtl')) return;
+    const index = translated[activeLanguage] ||= {};
+    for (const b of blocks) {
+      const el = rules.querySelector(`[data-search-id="${b.id}"]`);
+      if (el && el.textContent !== b.original) index[b.id] = el.textContent;
+    }
+    try { localStorage.setItem(cacheKey, JSON.stringify(translated)); } catch (_) {}
+  }
+  function repairSpacing() {
+    for (const el of document.querySelectorAll('.protected-term')) {
+      for (const [side, edge] of [['previousSibling','end'],['nextSibling','start']]) {
+        const n = el[side]; if (!n) continue;
+        const t = n.textContent || '';
+        if (!(edge === 'end' ? /[\p{L}\p{N}]$/u : /^[\p{L}\p{N}]/u).test(t)) continue;
+        if (edge === 'end') el.before(document.createTextNode(' ')); else el.after(document.createTextNode(' '));
+      }
+    }
+  }
+  const statusWords = {en:['match','matches','sections'],de:['Treffer','Treffer','Abschnitte'],fr:['résultat','résultats','sections'],ru:['совпадение','совпадений','разделов'],uk:['збіг','збігів','розділів'],es:['coincidencia','coincidencias','secciones'],pt:['resultado','resultados','seções'],tr:['eşleşme','eşleşme','bölüm'],it:['risultato','risultati','sezioni'],el:['αποτέλεσμα','αποτελέσματα','ενότητες'],pl:['wynik','wyniki','sekcji'],nl:['treffer','treffers','secties'],ar:['نتيجة','نتائج','أقسام'],ro:['rezultat','rezultate','secțiuni']};
   function occurrences(value, query) {
     const result = []; let start = 0, index;
     while ((index = normalize(value).indexOf(query, start)) !== -1) {
@@ -450,17 +481,19 @@
     const hits = occurrences(value, query);
     for (const index of hits) {
       const first = nodes.find(n => n.end > index);
-      const last = nodes.find(n => n.end >= index + query.length);
+      const length = query.startsWith("geächtet") || query.startsWith("geachtet") ? (value.slice(index).match(/^[\p{L}]+/u)?.[0].length || query.length) : query.length;
+      const last = nodes.find(n => n.end >= index + length);
       if (!first || !last) continue;
       const range = document.createRange();
       range.setStart(first.node,index-first.start);
-      range.setEnd(last.node,index+query.length-last.start); ranges.push(range);
+      range.setEnd(last.node,index+length-last.start); ranges.push(range);
     }
     return hits.length;
   }
   let previousQuery = '';
   function filterRules(userInput = false) {
     const query = normalize(searchInput.value.trim());
+    const terms = aliases.find(group => group.some(t => query === t || (t.startsWith('ge') && query.startsWith(t)))) || [query];
     try { sessionStorage.setItem('roe344-search',searchInput.value); } catch (_) {}
     rules.querySelectorAll('.search-context').forEach(el => el.classList.remove('search-context'));
     const ranges = [], matched = new Set(); let count = 0;
@@ -469,34 +502,35 @@
     if (query) for (const block of blocks) {
       const el = rules.querySelector(`[data-search-id="${block.id}"]`);
       if (!el) continue;
-      const sourceHits = occurrences(block.original,query).length;
-      const visibleHits = addRanges(el,query,ranges);
-      if (!sourceHits && !visibleHits) continue;
-      matched.add(block.section); count += Math.max(sourceHits,visibleHits);
+      const sourceHits = Math.max(...terms.map(t => occurrences(block.original,t).length));
+      const visibleHits = terms.reduce((n,t) => n + addRanges(el,t,ranges),0);
+      const cachedHits = Math.max(0,...Object.values(translated).map(idx => Math.max(...terms.map(t => occurrences(idx[block.id] || '',t).length))));
+      if (!sourceHits && !visibleHits && !cachedHits) continue;
+      matched.add(block.section); count += Math.max(sourceHits,visibleHits,cachedHits);
       let mapped = 0;
       if (sourceHits > visibleHits) for (const label of block.labels) {
-        if (!occurrences(label.original,query).length) continue;
+        if (!terms.some(t => occurrences(label.original,t).length)) continue;
         const target = el.querySelector(`[data-search-label="${label.id}"]`);
-        if (target && !occurrences(target.textContent,query).length) {
+        if (target && !terms.some(t => occurrences(target.textContent,t).length)) {
           const range = document.createRange(); range.selectNodeContents(target); ranges.push(range); mapped++;
         }
       }
-      if (!supportsRanges || sourceHits > visibleHits + mapped) el.classList.add('search-context');
+      if (!supportsRanges || Math.max(sourceHits,cachedHits) > visibleHits + mapped) el.classList.add('search-context');
     }
     if (supportsRanges && ranges.length) CSS.highlights.set('roe-search',new Highlight(...ranges));
     for (const section of sections) {
       section.hidden = !!query && !matched.has(section);
       if (query && matched.has(section) && (userInput && query !== previousQuery || !previousQuery)) section.open = true;
     }
-    document.getElementById('search-status').textContent = query ? `${count} matches · ${matched.size} / ${sections.length} sections` : '';
+    const words = statusWords[activeLanguage] || statusWords.en;
+    document.getElementById('search-status').textContent = query ? `${count} ${words[count === 1 ? 0 : 1]} · ${matched.size} / ${sections.length} ${words[2]}` : '';
     previousQuery = query;
   }
   let filterTimer;
   new MutationObserver(() => {
-    if (!searchInput.value.trim()) return;
-    clearTimeout(filterTimer); filterTimer = setTimeout(() => filterRules(),150);
+    clearTimeout(filterTimer); filterTimer = setTimeout(() => { repairSpacing(); captureTranslations(); filterRules(); },250);
   }).observe(rules, {childList:true, characterData:true, subtree:true});
-  filterRules();
+  repairSpacing(); filterRules();
   const script = document.createElement('script');
   script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
   script.async = true;
