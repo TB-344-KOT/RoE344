@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kingdom 344 – RoE & Compensation</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ctext y=%2752%27 font-size=%2752%27%3E%E2%9A%94%3C/text%3E%3C/svg%3E">
 <style>
   :root {
     --bg: #11141b;
@@ -126,6 +127,12 @@
     padding-top: 12px;
     border-top: 1px solid var(--border);
   }
+  body { top: 0 !important; }
+  iframe.goog-te-banner-frame, iframe.VIpgJd-ZVi9od-ORHb-OEVmcd { display: none !important; }
+  #translation-status { text-align: center; color: var(--muted); font-size: .85rem; margin-bottom: 12px; }
+  #translation-status:empty { display: none; }
+  .lang-btn[aria-busy="true"] { opacity: .65; }
+  details[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -137,28 +144,19 @@
   </header>
 
   <div class="notice-box">
-    Clan Tag Requirement: Display <strong>“ROE344”</strong> &amp; <strong>“Respect UKP”</strong> in your clan description.
+    Clan Tag Requirement: Display <strong class="notranslate" translate="no">“ROE344”</strong> &amp; <strong class="notranslate" translate="no">“Respect UKP”</strong> in your clan description.
   </div>
 
-  <div class="lang-bar">
-    <button class="lang-btn active" onclick="window.location.href=window.location.pathname">🇬🇧 EN (Original)</button>
-    <button class="lang-btn" onclick="translatePage('de')">🇩🇪 DE</button>
-    <button class="lang-btn" onclick="translatePage('fr')">🇫🇷 FR</button>
-    <button class="lang-btn" onclick="translatePage('ru')">🇷🇺 RU</button>
-    <button class="lang-btn" onclick="translatePage('uk')">🇺🇦 UK</button>
-    <button class="lang-btn" onclick="translatePage('es')">🇪🇸 ES</button>
-    <button class="lang-btn" onclick="translatePage('pt')">🇵🇹 PT</button>
-    <button class="lang-btn" onclick="translatePage('tr')">🇹🇷 TR</button>
-    <button class="lang-btn" onclick="translatePage('it')">🇮🇹 IT</button>
-    <button class="lang-btn" onclick="translatePage('el')">🇬🇷 EL</button>
-  </div>
+  <div class="lang-bar notranslate" translate="no" id="languageBar" role="group" aria-label="Language"></div>
+  <div id="translation-status" role="status" aria-live="polite"></div>
+  <noscript>JavaScript is required for translation and search.</noscript>
 
-  <input type="text" class="search-box" id="searchInput" onkeyup="filterRules()" placeholder="🔍 Search rules (e.g. Portal, 50%, Silver, Capitol, KvK)...">
+  <input type="text" class="search-box" id="searchInput" oninput="filterRules()" placeholder="🔍 Search rules (e.g. Portal, 50%, Silver, Capitol, KvK)...">
 
   <div id="rules-container">
     <details open>
       <summary>0. General &amp; Definitions</summary>
-      <p>All clans within Kingdom 344 must include <strong>“ROE344”</strong> in their clan description to confirm acknowledgment and agreement to follow the ROE. Members of clans that do not display “ROE344” are <strong>not protected</strong> under these rules.</p>
+      <p>All clans within Kingdom 344 must include <strong class="notranslate" translate="no">“ROE344”</strong> in their clan description to confirm acknowledgment and agreement to follow the ROE. Members of clans that do not display “ROE344” are <strong>not protected</strong> under these rules.</p>
       <ul>
         <li><strong>Hostile Portal:</strong> A portal from which an attack against your clan originated. The portal owner does not have to be the same as the player who launched the attack.</li>
         <li><strong>Defensive Reinforcement:</strong> Troops sent to defend another player's city.</li>
@@ -278,7 +276,7 @@
     <details>
       <summary>10. Open Kingdom &amp; United Kingdom Pact (UKP: K344–347)</summary>
       <p><span class="rule-num">10.1 KvK Exception:</span> During Clash of Kingdoms (KvK), all attacks against players and clans within K344 are <strong>prohibited</strong> (including tax collection), even if KvK overlaps with a PvP event.</p>
-      <p><span class="rule-num">10.2 UKP Agreement (K344, 345, 346, 347):</span> Clans must display <strong>“Respect UKP”</strong> or <strong>“UKP”</strong> in the top line of their description.</p>
+      <p><span class="rule-num">10.2 UKP Agreement (K344, 345, 346, 347):</span> Clans must display <strong class="notranslate" translate="no">“Respect UKP”</strong> or <strong>“UKP”</strong> in the top line of their description.</p>
       <ul>
         <li><strong>UKP 1.2:</strong> Attacking or scouting clan buildings, forts, memorial portals, and <strong>player-created resources</strong> belonging to K344, 345, 346, or 347 is strictly prohibited unless authorized by the King.</li>
         <li><strong>UKP 1.3–1.4:</strong> Report violations to the Kings immediately. No silver compensation is paid; instead, the offending clan is open to retaliation by the affected kingdom for a period set by both Kings (no defensive support allowed).</li>
@@ -320,46 +318,123 @@
   </footer>
 </div>
 
-<div style="text-align:center; margin-top: 20px;">
+<div style="text-align:center; margin-top:20px;" class="notranslate" translate="no">
   <div id="google_translate_element"></div>
 </div>
-
-<style>
-  body { top: 0 !important; }
-  .goog-te-banner-frame { display: none !important; }
-</style>
-
 <script>
+  // Add a language here; Google supplies the translations dynamically.
+  const languages = [
+    ['en', '🇬🇧 EN (Original)', 'English'], ['de', '🇩🇪 DE', 'Deutsch'],
+    ['fr', '🇫🇷 FR', 'Français'], ['ru', '🇷🇺 RU', 'Русский'],
+    ['uk', '🇺🇦 UK', 'Українська'], ['es', '🇪🇸 ES', 'Español'],
+    ['pt', '🇵🇹 PT', 'Português'], ['tr', '🇹🇷 TR', 'Türkçe'],
+    ['it', '🇮🇹 IT', 'Italiano'], ['el', '🇬🇷 EL', 'Ελληνικά'],
+['pl', '🇵🇱 PL', 'Polski'],
+['nl', '🇳🇱 NL', 'Nederlands'],
+['ar', '🇸🇦 AR', 'العربية'],
+['ro', '🇷🇴 RO', 'Română']
+  ];
+  const valid = code => languages.some(item => item[0] === code);
+  const status = document.getElementById('translation-status');
+  const bar = document.getElementById('languageBar');
+  const rules = document.getElementById('rules-container');
+  const original = [...rules.querySelectorAll('details')].map(el => el.textContent);
+  let request = 0, loadFailed = false, widgetStarted = false;
+  const combo = () => document.querySelector('#google_translate_element .goog-te-combo');
+  function cookieLanguage() {
+    const match = document.cookie.match(/(?:^|;\s*)googtrans=\/en\/([^;]+)/);
+    return match && valid(match[1]) ? match[1] : 'en';
+  }
+  function mark(code, busy = false) {
+    for (const b of bar.querySelectorAll('button')) {
+      const active = b.dataset.lang === code;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', String(active));
+      b.setAttribute('aria-busy', String(active && busy));
+    }
+  }
+  for (const [code, label, name] of languages) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'lang-btn'; b.dataset.lang = code;
+    b.textContent = label; b.title = name; b.setAttribute('aria-label', name);
+    b.addEventListener('click', () => translatePage(code)); bar.append(b);
+  }
+  mark(cookieLanguage());
+  function clearTranslationCookies() {
+    const parts = location.pathname.split('/').filter(Boolean);
+    const paths = new Set(['/']);
+    let path = '';
+    for (const part of parts) { path += '/' + part; paths.add(path); paths.add(path + '/'); }
+    for (const p of paths) {
+      const expired = 'googtrans=; Max-Age=0; path=' + p;
+      document.cookie = expired;
+      if (location.hostname.includes('.')) document.cookie = expired + '; domain=' + location.hostname;
+    }
+  }
   function googleTranslateElementInit() {
-    new google.translate.TranslateElement({
-      pageLanguage: 'en',
-      includedLanguages: 'en,de,fr,ru,uk,es,pt,tr,it,el',
-      autoDisplay: false
-    }, 'google_translate_element');
+    if (widgetStarted) return;
+    try {
+      new google.translate.TranslateElement({pageLanguage:'en',
+        includedLanguages: languages.map(item => item[0]).join(','), autoDisplay:false},
+        'google_translate_element');
+      widgetStarted = true;
+    } catch (e) { loadFailed = true; status.textContent = 'Google Translate could not initialize. Reload or check blocked Google domains.'; }
   }
-
-  function translatePage(targetLang) {
-    if (targetLang === 'en') {
-      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-      location.reload();
-      return;
+  function translatePage(code) {
+    if (!valid(code)) return;
+    const id = ++request;
+    if (code === 'en') {
+      clearTranslationCookies(); location.reload(); return;
     }
-    document.cookie = 'googtrans=/en/' + targetLang + '; path=/;';
-    const select = document.querySelector('.goog-te-combo');
-    if (select) {
-      select.value = targetLang;
-      select.dispatchEvent(new Event('change'));
-    } else {
-      location.reload();
+    mark(code, true);
+    status.textContent = 'Loading Google Translate…';
+    const deadline = Date.now() + 15000;
+    function apply() {
+      if (id !== request) return;
+      const select = combo();
+      if (select && [...select.options].some(o => o.value === code)) {
+        clearTranslationCookies();
+        document.cookie = 'googtrans=/en/' + code + '; path=/; SameSite=Lax';
+        select.value = code;
+        select.dispatchEvent(new Event('change', {bubbles:true}));
+        mark(code); status.textContent = '';
+        // A selected language is not proof that Google's network request succeeded.
+        setTimeout(() => {
+          if (id === request && !document.documentElement.classList.contains('translated-ltr') && !document.documentElement.classList.contains('translated-rtl'))
+            status.textContent = 'If translation is missing, check whether Google Translate requests are blocked.';
+        }, 8000);
+      } else if (loadFailed || Date.now() >= deadline) {
+        mark(cookieLanguage());
+        status.textContent = 'Google Translate is unavailable. Check your browser/network filters, then reload and try again.';
+      } else setTimeout(apply, 200);
     }
+    apply();
   }
-
-  (function() {
-    var s = document.createElement('script');
-    s.src = 'https://translate.' + 'google.com' + '/translate_a/element.js?cb=googleTranslateElementInit';
-    document.body.appendChild(s);
-  })();
+  document.addEventListener('change', event => {
+    if (event.target === combo() && valid(event.target.value)) mark(event.target.value);
+  });
+  const sync = setInterval(() => {
+    const select = combo();
+    if (select && valid(select.value) && !bar.querySelector('[aria-busy="true"]')) mark(select.value);
+  }, 1000);
+  function filterRules() {
+    const query = document.getElementById('searchInput').value.trim().toLocaleLowerCase();
+    [...rules.querySelectorAll('details')].forEach((el, i) => {
+      const match = (el.textContent + ' ' + (original[i] || '')).toLocaleLowerCase().includes(query);
+      el.hidden = !match;
+      if (query && match) el.open = true;
+    });
+  }
+  let filterTimer;
+  new MutationObserver(() => {
+    if (!document.getElementById('searchInput').value.trim()) return;
+    clearTimeout(filterTimer); filterTimer = setTimeout(filterRules, 150);
+  }).observe(rules, {childList:true, characterData:true, subtree:true});
+  const script = document.createElement('script');
+  script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+  script.async = true;
+  script.onerror = () => { loadFailed = true; status.textContent = 'Google Translate could not load. Check your browser/network filters.'; };
+  document.body.appendChild(script);
 </script>
-
 </body>
 </html>
