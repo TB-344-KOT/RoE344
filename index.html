@@ -321,8 +321,8 @@
 </div>
 
 <script>
-  function translatePage(targetLang) {
-    const url = 'https://google.com' + targetLang + '&u=' + encodeURIComponent(window.location.href);
+    function translatePage(targetLang) {
+    const url = 'https://translate.google.com/translate?sl=en&tl=' + targetLang + '&u=' + encodeURIComponent(window.location.href);
     window.open(url, '_blank');
   }
 
