@@ -162,7 +162,7 @@
 <div aria-live="polite" id="translation-status" role="status"></div>
 <noscript>JavaScript is required for translation and search.</noscript>
 <input class="search-box" id="searchInput" oninput="filterRules(true)" placeholder="🔍 Search rules (e.g. Portal, 50%, Silver, Capitol, KvK)..." type="text"/>
-<div id="search-status" role="status" aria-live="polite" class="notranslate" translate="no"></div>
+<div aria-live="polite" class="notranslate" id="search-status" role="status" translate="no"></div>
 <div id="rules-container">
 <details open="">
 <summary>0. General &amp; Definitions</summary>
@@ -174,7 +174,7 @@
 <li><strong>Might:</strong> A player's might at the time of attack.</li>
 <li><strong>Outlaw:</strong> A player who loses <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> protection due to one or more rule violations, or who ignores or refuses to follow <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> rules.</li>
 <li><strong>Reset:</strong> The daily time when in-game events and activities refresh and new event cycles begin.</li>
-<li><strong>Resource Tile:</strong> Includes sawmills (lumber), iron mines, quarries (stone), farms (food), villages (silver), gold mines, dragon mounds (gold), and wellsprings (tar). <em>Crypts, arenas, and monsters are NOT resource tiles.</em></li>
+<li><strong>Resource Tile:</strong> Includes but is not limited to sawmills (lumber), iron mines, quarries (stone), farms (food), villages (silver), gold mines and dragon mounds (gold) and wellsprings (tar). Crypts, arenas, and monsters are not considered resource tiles.</li>
 <li><strong>Senator:</strong> A player who places in the top 100 of the most recent Clash of Thrones (<span class="notranslate protected-term" dir="ltr" translate="no">COT</span>). Retains voting rights until the next <span class="notranslate protected-term" dir="ltr" translate="no">COT</span> concludes.</li>
 <li><strong>Diplomat:</strong> An official appointed by a clan to represent its interests, negotiate treaties, and manage relations with other clans.</li>
 <li><strong>Top 50 Player:</strong> One of the 50 players with the highest might in the kingdom, based on rankings at the time of attack.</li>
@@ -194,7 +194,7 @@
 <p><span class="rule-num">1.4</span> Offensive reinforcements must individually meet the 50% might requirement.</p>
 <p><span class="rule-num">1.5</span> Defensive reinforcements have no might restrictions.</p>
 <p><span class="rule-num">1.6</span> Attackers are responsible for <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> violations. Both offensive reinforcement participants and the attack leader share responsibility.</p>
-<p><span class="rule-num">1.7</span> Every attacked player is entitled to a <strong>single counterattack</strong>, regardless of might (against the lead attacker and each offensive reinforcement). The original attacker and reinforcements do not receive an additional attack afterwards. A battle report of the original attack should be presented as proof.</p>
+<p><span class="rule-num">1.7</span> Every attacked player is entitled to a single counterattack, regardless of might. This includes retaliation against the lead attacker and each of the offensive reinforcements. The original attacker and their reinforcements do not receive an additional attack afterwards. A battle report of the original attack should be presented as proof.</p>
 <p><span class="rule-num">1.8</span> The use of <strong><span class="notranslate protected-term" dir="ltr" translate="no">Faron</span></strong> as a hero to influence or change voting outcomes during Clash of Thrones is prohibited.</p>
 </details>
 <details>
@@ -208,14 +208,14 @@
 <p><span class="rule-num">3.3</span> Hostile portals can be attacked and closed by anyone, regardless of ownership or might restrictions. The portal owner may request compensation from the co-clan member who launched the original attack.</p>
 <p><span class="rule-num">3.4</span> Non-hostile portals located on clan territory cannot be attacked.</p>
 <p><span class="rule-num">3.5</span> All other non-hostile portals may be attacked, provided might restrictions are followed.</p>
-<p><span class="rule-num">3.6</span> Portals may be attacked without might restrictions if the owner's city exceeds the protected gold ingot limit (does not apply to active event portals or portals on clan territory).</p>
+<p><span class="rule-num">3.6</span> Portals may be attacked without might restrictions if the owner’s city exceeds the protected gold ingot limit. This exception does not apply to active event portals or portals located on clan territory.</p>
 </details>
 <details>
 <summary>4. Resource Tiles</summary>
 <p><span class="rule-num">4.1</span> All resource tiles located on clan territory belong to that clan.</p>
 <p><span class="rule-num">4.2</span> Permission from the owning clan is required before attacking, occupying, or gathering resources from tiles within its territory.</p>
 <p><span class="rule-num">4.3</span> Player-created resource tiles belong to their creator, whether located inside or outside clan territory. Permission from the creator is required before occupying or gathering from these mines.</p>
-<p><span class="rule-num">4.4</span> All other resource tiles are available on a first-arrival basis. The first player to arrive has the right to continue gathering until they voluntarily leave or the resource is depleted. No attacks are permitted while occupied.</p>
+<p><span class="rule-num">4.4</span> All other resource tiles are available on a first-arrival basis. The first player to arrive at a resource tile has the right to continue gathering resources until they voluntarily leave or the resource is depleted. No attacks are permitted while the resource tile is occupied.</p>
 <p><span class="rule-num">4.5</span> Players illegally occupying resource tiles may be attacked without might restrictions.</p>
 </details>
 <details>
@@ -237,61 +237,64 @@
 <summary>6. Governance and Amendment Process</summary>
 <p><span class="rule-num">6.1 Senate Responsibilities:</span> The Senate is responsible for managing and making changes to the <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span>.</p>
 <p><span class="rule-num">6.2 Proposal Process:</span> Any senator can suggest a change to the <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span>. Once at least 5 senators support the proposal, it must be put to a vote.</p>
-<p><span class="rule-num">6.3 Voting Process:</span> Voting remains open for 24 hours. An amendment passes if:</p>
+<p><span class="rule-num">6.3</span> VOTING PROCESS: All proposals supported by at least 5 senators will be put to a vote. Voting will remain open for 24 hours. An amendment passes if:</p>
 <ul>
 <li>More than half of the votes cast are in favour at the end of the 24hr voting period, <strong>OR</strong></li>
 <li>It receives 51 votes in favour before the 24hr voting period ends.</li>
 </ul>
-<p><span class="rule-num">6.4</span> No individual, including the King, may change, remove, or introduce <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> rules independently.</p>
+<p><span class="rule-num">6.4</span> No individual, including the King, may change, remove or introduce <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> rules independently. All changes must follow the amendment process above.</p>
 </details>
 <details>
 <summary>7. Dispute Process and Judiciary/Court System</summary>
-<p><span class="rule-num">7.1</span> Plaintiffs must first contact the accused player (defendant) by DM within <strong>24 hrs</strong> of the attack to discuss and resolve the dispute. Compensation requests must be reasonable (see Compensation Table).</p>
-<p><span class="rule-num">7.2</span> If no agreement is reached, bring the dispute to clan leaders. If no resolution is reached within a further <strong>24 hrs</strong>, submit the dispute to the Court.</p>
+<p><span class="rule-num">7.1</span> Players who wish to dispute an attack (plaintiff) must first contact the accused player (defendant) by DM to discuss the incident. Players should make every effort to resolve disputes between themselves. Disputes and requests for compensation must be made within 24 hrs of the attack. All compensation requests must be reasonable. Refer to <span class="notranslate protected-term" dir="ltr" translate="no">K344_COMPENSATION</span> for compensation guidelines.</p>
+<p><span class="rule-num">7.2</span> If the players cannot reach an agreement, the dispute may be brought to their own or the defendant’s clan leader for help. If no resolution is reached within a further 24 hrs, the dispute may be submitted to the Court.</p>
 <p><span class="rule-num">7.3</span> Submit cases at <strong>COURT/<span class="notranslate protected-term" dir="ltr" translate="no">K344</span></strong> including:</p>
 <ul>
 <li>A copy of the battle report</li>
 <li>Time and date of the first DM to the defendant</li>
-<li>Summary of discussions with the defendant and clan leaders</li>
+<li>A summary of the discussions with the defendant and clan leaders, including any attempts to resolve the dispute</li>
 </ul>
-<p><span class="rule-num">7.4</span> The Court has 12–24 hrs to review and reach a ruling (at least 3 of 5 court members must agree), submitted to the judge (Quaestor) for final decision.</p>
+<p><span class="rule-num">7.4</span> The Court (see Section 7.9) will have 12-24hrs to review the case and reach a ruling, with at least 3 of the 5 court members required to agree. The ruling will be submitted to the judge, who will review it and deliver the final decision on behalf of the court.</p>
 <p><span class="rule-num">7.5</span> Each participating court member receives an equal share of a <strong>court fee totaling 10% of the silver awarded</strong> in compensation (paid by the liable player in addition to compensation).</p>
-<p><span class="rule-num">7.6</span> Failure to pay required compensation and court fees within the timeframe results in <strong>Outlaw</strong> status.</p>
+<p><span class="rule-num">7.6</span> If the required compensation and Court fees are not paid within the timeframe set by the Court, the liable player will be declared an outlaw.</p>
 <p><span class="rule-num">7.7</span> In cases of extreme or blatant violations, the King has the authority to declare a player or clan an Outlaw.</p>
 <p><span class="rule-num">7.8</span> The Court and the King determine when outlaw status is lifted (King has final authority).</p>
-<p><span class="rule-num">7.9–7.10 Court Composition:</span> 5 Senate members (1 representative from each of the 5 largest clans in the Senate; ties broken by highest <span class="notranslate protected-term" dir="ltr" translate="no">COT</span> points) + 1 judge (Quaestor appointed by the King). Representatives must be clan leader or diplomat.</p>
+<p><span class="rule-num">7.9</span> The Court will consist of 5 Senate members, with one representative from each of the five largest clans represented in the senate and one judge (the Quaestor, appointed by the king). In the event of a ranking tie, the clan with the highest total <span class="notranslate protected-term" dir="ltr" translate="no">COT</span> points will receive the position.</p><p><span class="rule-num">7.10</span> Each of the 5 eligible clans will select one player to represent their clan for the court. This player must either be the clan leader or a diplomat. All members must be fair, unbiased and act in the best interests of the kingdom.</p>
 </details>
 <details>
 <summary>8. Senate Conduct</summary>
 <p><span class="rule-num">8.1</span> Spamming, bullying, harassment, or inappropriate behaviour in the senate or vote chat will not be tolerated.</p>
-<p><span class="rule-num">8.2</span> Senators accused of repeatedly abusing the chat face a 24-hour removal vote (&gt;50% votes removes them until the next <span class="notranslate protected-term" dir="ltr" translate="no">COT</span>).</p>
+<p><span class="rule-num">8.2</span> If a senator is accused of repeatedly abusing the senate or voting chat, a vote will be held. If more than 50% of votes cast within a 24 hour period are in favour of removal, the senator may be removed from the chat. The senator in question may be muted during the voting period. If removed, they will lose all proposal and voting privileges and will not be eligible to return until they earn their senate seat again at the next <span class="notranslate protected-term" dir="ltr" translate="no">COT</span>.</p>
 </details>
 <details>
 <summary>9. City Placement and <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> Protection</summary>
 <p><span class="rule-num">9.1</span> Cities must be located within their clan's territory to receive <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> protection. Cities outside clan territory are unprotected, even if relocation is temporary.</p>
-<p><span class="rule-num">9.2</span> Players who cannot afford a teleporter must notify their clan leader and request help. Until relocated, the city remains unprotected.</p>
-<p><span class="rule-num">9.3–9.4</span> All clan members must still follow the <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> regardless of city location. Returning to clan territory does not erase previous violations or compensation obligations.</p>
-<p><span class="rule-num">9.5 EXCEPTION:</span> During <strong><span class="notranslate protected-term" dir="ltr" translate="no">COT</span></strong> and <strong>Clash of Kingdoms (<span class="notranslate protected-term" dir="ltr" translate="no">KvK</span>)</strong>, rule 9.1 is suspended. All <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span>-compliant clan members receive protection regardless of city location.</p>
+<p><span class="rule-num">9.2</span> Players who cannot afford a teleporter must notify their clan leader and request help. Clan leadership should make reasonable efforts to assist with relocation. Until relocated, the city remains unprotected.</p>
+<p><span class="rule-num">9.3</span> All clan members must continue to adhere to the <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> regardless of their city’s location. Being outside clan territory does not exempt anyone from <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> rules or responsibilities.</p><p><span class="rule-num">9.4</span> <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> violations committed outside clan territory are still subject to the dispute process. Returning to clan territory does not erase previous violations, disputes or compensation obligations.</p>
+<p><span class="rule-num">9.5</span> EXCEPTION: During <span class="notranslate protected-term" dir="ltr" translate="no">COT</span> and Clash of Kingdoms (<span class="notranslate protected-term" dir="ltr" translate="no">KvK</span>), the city placement requirement in 9.1 is suspended. All players belonging to <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> compliant clans receive <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> protection, regardless of city location.</p><p><span class="rule-num">9.6</span> If clan territory is reduced due to a fort being attacked, cities that were within clan territory before the loss will retain <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> protection until the fort is repaired. If the fort is removed from the map, those cities lose <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> protection.</p><p><span class="rule-num">9.7</span> Since clan territory borders can fluctuate, cities located within 6 tiles from their clan’s territory will remain protected under the <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span>.</p>
 </details>
 <details>
 <summary>10. Open Kingdom &amp; United Kingdom Pact (<span class="notranslate protected-term" dir="ltr" translate="no">UKP</span>: <span class="notranslate protected-term" dir="ltr" translate="no">K344–347</span>)</summary>
-<p><span class="rule-num">10.1 <span class="notranslate protected-term" dir="ltr" translate="no">KvK</span> Exception:</span> During Clash of Kingdoms (<span class="notranslate protected-term" dir="ltr" translate="no">KvK</span>), all attacks against players and clans within <span class="notranslate protected-term" dir="ltr" translate="no">K344</span> are <strong>prohibited</strong> (including tax collection), even if <span class="notranslate protected-term" dir="ltr" translate="no">KvK</span> overlaps with a <span class="notranslate protected-term" dir="ltr" translate="no">PvP</span> event.</p>
-<p><span class="rule-num">10.2 <span class="notranslate protected-term" dir="ltr" translate="no">UKP</span> Agreement (<span class="notranslate protected-term" dir="ltr" translate="no">K344</span>, 345, 346, 347):</span> Clans must display <strong class="notranslate protected-term" dir="ltr" translate="no">“Respect UKP”</strong> or <strong>“<span class="notranslate protected-term" dir="ltr" translate="no">UKP</span>”</strong> in the top line of their description.</p>
-<ul>
-<li><strong><span class="notranslate protected-term" dir="ltr" translate="no">UKP</span> 1.2:</strong> Attacking or scouting clan buildings, forts, memorial portals, and <strong>player-created resources</strong> belonging to <span class="notranslate protected-term" dir="ltr" translate="no">K344</span>, 345, 346, or 347 is strictly prohibited unless authorized by the King.</li>
-<li><strong><span class="notranslate protected-term" dir="ltr" translate="no">UKP</span> 1.3–1.4:</strong> Report violations to the Kings immediately. No silver compensation is paid; instead, the offending clan is open to retaliation by the affected kingdom for a period set by both Kings (no defensive support allowed).</li>
-</ul>
-<p class="warn-text">⚠️ Warning for Open Kingdom: Players from non-<span class="notranslate protected-term" dir="ltr" translate="no">UKP</span> kingdoms are NOT bound by our <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span>. Keep resources below protected limits, pay taxes, close portals, and shield/bubble if needed!</p>
+<p><span class="rule-num">10.1</span> Amendment to Section 1 (<span class="notranslate protected-term" dir="ltr" translate="no">PvP</span>) – Clash of Kingdoms (<span class="notranslate protected-term" dir="ltr" translate="no">KvK</span>) Exception: During Clash of Kingdoms (<span class="notranslate protected-term" dir="ltr" translate="no">KvK</span>), all attacks against players and clans within <span class="notranslate protected-term" dir="ltr" translate="no">K344</span> are prohibited, including attacks made for tax collection purposes. This restriction applies even when <span class="notranslate protected-term" dir="ltr" translate="no">KvK</span> overlaps with an official <span class="notranslate protected-term" dir="ltr" translate="no">PvP</span> event. During <span class="notranslate protected-term" dir="ltr" translate="no">KvK</span>, the kingdom should stand united and focus its efforts on attacking opposing kingdoms rather than fighting each other.</p>
+<p><span class="rule-num">10.2</span> Kingdom 344 has agreed to basic rules when interacting with other kingdoms. Clans must display “<span class="notranslate protected-term" dir="ltr" translate="no">Respect UKP</span>” in the top line of their description, alongside <span class="notranslate protected-term" dir="ltr" translate="no">ROE344</span>, to acknowledge acceptance of this agreement.</p>
+
+
 </details>
-<details>
+<details><summary><span class="notranslate protected-term" dir="ltr" translate="no">UKP</span> – Open Kingdom and United Kingdom Pact (<span class="notranslate protected-term" dir="ltr" translate="no">K344</span>–347)</summary>
+<p><span class="rule-num">1.1</span> Kingdoms 344, 345, 346, 347 have agreed to basic rules when interacting with other kingdoms. Clans must display "<span class="notranslate protected-term" dir="ltr" translate="no">UKP</span>" in the top line of their description, to acknowledge acceptance of this agreement.</p>
+<p><span class="rule-num">1.2</span> Attacking or scouting clan buildings, forts and memorial portals belonging to other kingdoms is strictly prohibited, this includes player created resources, unless authorized by the King.</p>
+<p><span class="rule-num">1.3</span> All violations must be reported to the Kings immediately. The offending clan will not be required to pay compensation. Instead, the affected Kingdom may retaliate against the offending Clan.</p>
+<p><span class="rule-num">1.4</span> The transgressing clan is open to attack from the affected retaliating Kingdom, under which circumstances the retaliation period is set by both Kings in line with the transgression and no defensive support from other clans will be allowed, only for the period set by both Kings.</p>
+</details><details><summary>Warning for Open Kingdom</summary><p>The <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> only applies within Kingdom 344. While our players are protected under the <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> and expected to follow its rules, players from other kingdoms are not bound by our rules and may attack freely when the kingdom is open. Attacks from outside the kingdom are not subject to the court/dispute process.</p><p>Despite the <span class="notranslate protected-term" dir="ltr" translate="no">UKP</span> agreement, assume nothing is safe from outside attacks, this includes but is not limited to cities, crypts, clan buildings, all portals and resources tiles etc. Protect yourself and your clan and prepare accordingly by keeping resources below protected limits, pay your taxes, close your portals, and keep your troops dead, hidden in forts (which are not guaranteed to be safe), or reinforced with a clan member. If you cannot take these precautions, use a bubble for protection.</p><p>Give the other kingdoms nothing when they attack. Show them Kingdom 344 will not be their farm. Do not rely on <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> to protect you from outside attacks.</p></details><details>
 <summary>💰 <span class="notranslate protected-term" dir="ltr" translate="no">K344</span> Compensation Table</summary>
 <div class="table-scroll"><table>
 <tr><th>Loss Type</th><th>Compensation Rate</th></tr>
-<tr><td>Hero &amp; Captains</td><td>1,200 silver per level (e.g., Lvl 102 = 122,400 silver)</td></tr>
+<tr><td>Hero &amp; Captains</td><td>1,200 silver per level of hero or captain (ex: Level 102 Hero/Captain = 122,400 silver)</td></tr>
 <tr><td>Portals</td><td>2M silver</td></tr>
 <tr><td>Resources</td><td>Returned in full</td></tr>
 <tr><td>Gold &amp; Tar</td><td>1k = 2M silver</td></tr>
-<tr><td>Siege Engines / Mercenaries</td><td>400 silver per loss</td></tr>
+<tr><td>Siege Engines</td><td>400 silver per loss</td></tr>
+<tr><td>Mercenaries</td><td>400 silver per loss</td></tr>
 <tr><td>Clan Forts</td><td>30M resources (stone, wood, iron, food) OR 100M silver</td></tr>
 <tr><td>Clan Capital</td><td>500M silver</td></tr>
 <tr><td>Other Clan Buildings</td><td>3M silver</td></tr>
@@ -312,7 +315,7 @@
 </div>
 <footer>
 <p>Translations are generated automatically. If a translation is unclear, refer to the English original.</p>
-    Kingdom 344 • Please direct questions to your Clan Leader or Diplomat.
+    Kingdom 344
   </footer>
 </div>
 <div class="notranslate" style="text-align:center; margin-top:20px;" translate="no">
@@ -327,8 +330,7 @@
     ['pt', '🇵🇹 PT', 'Português'], ['tr', '🇹🇷 TR', 'Türkçe'],
     ['it', '🇮🇹 IT', 'Italiano'], ['el', '🇬🇷 EL', 'Ελληνικά'],
     ['pl', '🇵🇱 PL', 'Polski'], ['nl', '🇳🇱 NL', 'Nederlands'],
-    ['ar', '🇸🇦 AR', 'العربية'], ['ro', '🇷🇴 RO', 'Română'],
-    ['ms', '🇲🇾 MS', 'Bahasa Melayu']
+    ['ar', '🇸🇦 AR', 'العربية'], ['ro', '🇷🇴 RO', 'Română'], ['ms', '🇲🇾 MS', 'Bahasa Melayu']
   ];
   const valid = code => languages.some(item => item[0] === code);
   const status = document.getElementById('translation-status');
@@ -464,7 +466,7 @@
       }
     }
   }
-  const statusWords = {en:['match','matches','sections'],de:['Treffer','Treffer','Abschnitte'],fr:['résultat','résultats','sections'],ru:['совпадение','совпадений','разделов'],uk:['збіг','збігів','розділів'],es:['coincidencia','coincidencias','secciones'],pt:['resultado','resultados','seções'],tr:['eşleşme','eşleşme','bölüm'],it:['risultato','risultati','sezioni'],el:['αποτέλεσμα','αποτελέσματα','ενότητες'],pl:['wynik','wyniki','sekcji'],nl:['treffer','treffers','secties'],ar:['نتيجة','نتائج','أقسام'],ro:['rezultat','rezultate','secțiuni'],ms:['padanan','padanan','bahagian']};
+  const statusWords = {en:['match','matches','sections'],de:['Treffer','Treffer','Abschnitte'],fr:['résultat','résultats','sections'],ru:['совпадение','совпадений','разделов'],uk:['збіг','збігів','розділів'],es:['coincidencia','coincidencias','secciones'],pt:['resultado','resultados','seções'],tr:['eşleşme','eşleşme','bölüm'],it:['risultato','risultati','sezioni'],el:['αποτέλεσμα','αποτελέσματα','ενότητες'],pl:['wynik','wyniki','sekcji'],nl:['treffer','treffers','secties'],ar:['نتيجة','نتائج','أقسام'],ro:['rezultat','rezultate','secțiuni']};
   function occurrences(value, query) {
     const result = []; let start = 0, index;
     while ((index = normalize(value).indexOf(query, start)) !== -1) {
