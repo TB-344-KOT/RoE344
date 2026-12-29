@@ -354,7 +354,7 @@
 <dt>Stolen silver to return</dt><dd id="cc-silverreturn" class="notranslate" translate="no">0</dd>
 <dt>Silver award subtotal</dt><dd id="cc-subtotal" class="notranslate" translate="no">0</dd>
 <dt>Court fee (additional)</dt><dd id="cc-court" class="notranslate" translate="no">0</dd>
-<dt class="total">Total silver payable</dt><dd id="cc-total" class="total notranslate" translate="no">0</dd>
+<dt class="total">Total silver payable before any gold-mine settlement</dt><dd id="cc-total" class="total notranslate" translate="no">0</dd>
 <dt>Wood to return</dt><dd id="cc-outwood" class="notranslate" translate="no">0</dd>
 <dt>Iron to return</dt><dd id="cc-outiron" class="notranslate" translate="no">0</dd>
 <dt>Stone to return</dt><dd id="cc-outstone" class="notranslate" translate="no">0</dd>
@@ -362,6 +362,28 @@
 <dt>Additional fort resources (allocation to be agreed)</dt><dd id="cc-fortresources" class="notranslate" translate="no">0</dd>
 </dl></div>
 <p class="small-note">The Court fee is calculated on the total silver awarded, including returned silver when awarded. Non-silver resource returns and the fort resource alternative are not converted into silver. Check the calculation against the applicable rules and actual Court decision.</p>
+<h3>Optional settlement through gold mines</h3>
+<p>Gold cannot be sent by caravan, but a player-created gold mine can be made available to the recipient. Agree on the handover and the mine location beforehand; the creator must give permission (rule 4.3).</p>
+<p class="small-note">This is an optional settlement proposal, not an additional rule or an automatic right to pay in gold. The calculation uses the compensation table's equivalence of 1,000 gold = 2,000,000 silver (2,000 silver per gold). Both parties must accept the arrangement; if the Court has issued a decision, follow that decision or obtain its approval. Only gold actually collected by the recipient counts towards the agreed settlement. Other resource returns and any Court fee remain unchanged.</p>
+<div class="calc-grid">
+<label for="cc-mineSize"><span>Gold per mine</span><span class="rate">Enter the actual capacity of a player-created mine</span><input id="cc-mineSize" name="mineSize" type="number" min="0" max="999999999999" step="1" value="250" inputmode="numeric" class="notranslate" translate="no"></label>
+<label for="cc-mineCount"><span>Number of mines to hand over</span><span class="rate">Enter 0 for payment in silver only</span><input id="cc-mineCount" name="mineCount" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label>
+</div>
+<p id="cc-mine-error" role="alert" class="warn-text" hidden>Enter a positive gold amount per mine if you plan to hand over any mines.</p>
+<div class="result" aria-live="polite">
+<dl>
+<dt>Silver equivalent of one mine</dt><dd id="cc-minevalue" class="notranslate" translate="no">0</dd>
+<dt>Maximum full mines without exceeding the silver award</dt><dd id="cc-minemax" class="notranslate" translate="no">0</dd>
+<dt>Silver remaining if that maximum is used (excluding fee)</dt><dd id="cc-minesuggestrest" class="notranslate" translate="no">0</dd>
+<dt>Gold in the selected mines</dt><dd id="cc-minegold" class="notranslate" translate="no">0</dd>
+<dt>Silver equivalent of selected mines</dt><dd id="cc-minesilver" class="notranslate" translate="no">0</dd>
+<dt>Remaining silver owed to the recipient</dt><dd id="cc-minebalance" class="notranslate" translate="no">0</dd>
+<dt>Excess value above the silver award (if any)</dt><dd id="cc-mineexcess" class="notranslate" translate="no">0</dd>
+<dt class="total">Remaining total silver payment including any Court fee</dt><dd id="cc-minetotal" class="total notranslate" translate="no">0</dd>
+</dl>
+<p id="cc-mine-warning" class="warn-text" role="status" hidden>The selected mines exceed the silver award. Reduce the number or size of the mines, or expressly agree to the excess. It cannot offset the Court fee or other resources.</p>
+</div>
+<p class="small-note">For example, a mine containing 250 gold has an equivalent value of 500,000 silver. Supply the agreed number of mines and pay the remaining silver balance separately. If mine sizes differ, use the total gold as the capacity of one combined entry.</p>
 <div class="actions"><button type="reset">Reset</button><button type="button" id="cc-copy">Copy calculation</button></div><div id="cc-copy-status" role="status"></div>
 </form>
 </details>
@@ -619,6 +641,9 @@
  const rates={levels:1200n,portals:2000000n,gold:2000n,tar:2000n,siege:400n,merc:400n,fortSilver:100000000n,capital:500000000n,building:3000000n};
  for(let i=1;i<=9;i++)rates['g'+i]=BigInt(i*80);
  [2600,4800,7040,9320,11640,14000,16400].forEach((rate,i)=>rates['m'+(i+3)]=BigInt(rate));
+ const goldRate=rates.gold;
+ const originalOutputs=['tariff','silverreturn','subtotal','court','total','outwood','outiron','outstone','outfood','fortresources'];
+ const mineOutputs=['minevalue','minemax','minesuggestrest','minegold','minesilver','minebalance','mineexcess','minetotal'];
  let values={};
  const el=id=>document.getElementById('cc-'+id);
  const put=(id,v)=>{const s=v.toLocaleString('en-US');if(el(id).textContent!==s)el(id).textContent=s;};
@@ -630,18 +655,32 @@
      v[input.name]=ok&&raw?BigInt(raw):0n;
    }
    el('error').hidden=valid;
-   if(!valid){for(const k of ['tariff','silverreturn','subtotal','court','total','outwood','outiron','outstone','outfood','fortresources'])el(k).textContent='—';values={};return;}
+   const mineValid=v.mineCount===0n||v.mineSize>0n;
+   el('mine-error').hidden=mineValid||!valid;
+   el('mine-warning').hidden=true;
+   if(!valid){for(const k of [...originalOutputs,...mineOutputs])el(k).textContent='—';values={};return;}
    const tariff=Object.entries(rates).reduce((sum,[k,r])=>sum+v[k]*r,0n);
    const subtotal=tariff+v.resSilver, court=fee.checked?subtotal/10n:0n;
    const tenth=fee.checked?subtotal%10n:0n;
    values={tariff,silverreturn:v.resSilver,subtotal,court,total:subtotal+court,outwood:v.resWood,outiron:v.resIron,outstone:v.resStone,outfood:v.resFood,fortresources:v.fortRes*30000000n};
    for(const [k,n] of Object.entries(values))put(k,n);
    if(tenth){el('court').textContent=court.toLocaleString('en-US')+'.'+tenth;el('total').textContent=(subtotal+court).toLocaleString('en-US')+'.'+tenth;}
+   if(!mineValid){for(const k of mineOutputs)el(k).textContent='—';return;}
+   const minevalue=v.mineSize*goldRate;
+   const minemax=minevalue>0n?subtotal/minevalue:0n;
+   const minesuggestrest=subtotal-minemax*minevalue;
+   const minegold=v.mineCount*v.mineSize, minesilver=minegold*goldRate;
+   const minebalance=subtotal>minesilver?subtotal-minesilver:0n;
+   const mineexcess=minesilver>subtotal?minesilver-subtotal:0n;
+   Object.assign(values,{minevalue,minemax,minesuggestrest,minegold,minesilver,minebalance,mineexcess,minetotal:minebalance+court});
+   for(const k of mineOutputs)put(k,values[k]);
+   if(tenth)el('minetotal').textContent=(minebalance+court).toLocaleString('en-US')+'.'+tenth;
+   el('mine-warning').hidden=mineexcess===0n;
  }
  form.addEventListener('input',calculate);form.addEventListener('reset',()=>setTimeout(calculate,0));form.addEventListener('submit',e=>e.preventDefault());
  el('copy').addEventListener('click',async()=>{
-   if(!Object.keys(values).length)return;
-   const text=['K344 Compensation calculation',...Array.from(form.querySelectorAll('input[type=number]')).filter(i=>Number(i.value)>0).map(i=>{const row=i.closest('tr');return (row?row.querySelector('th').textContent+' '+(i.name[0]==='g'?'guards/specialists':'monsters'):i.closest('label').querySelector('span').textContent)+': '+i.value;}),...['tariff','silverreturn','subtotal','court','total','outwood','outiron','outstone','outfood','fortresources'].map(k=>el(k).previousElementSibling.textContent+': '+el(k).textContent)].join('\n');
+   if(!Object.keys(values).length||!Object.hasOwn(values,'minetotal'))return;
+   const text=['K344 Compensation calculation',...Array.from(form.querySelectorAll('input[type=number]')).filter(i=>Number(i.value)>0).map(i=>{const row=i.closest('tr');return (row?row.querySelector('th').textContent+' '+(i.name[0]==='g'?'guards/specialists':'monsters'):i.closest('label').querySelector('span').textContent)+': '+i.value;}),...originalOutputs.map(k=>el(k).previousElementSibling.textContent+': '+el(k).textContent),...mineOutputs.filter(k=>Object.hasOwn(values,k)).map(k=>el(k).previousElementSibling.textContent+': '+el(k).textContent),...(values.mineexcess>0n?[el('mine-warning').textContent]:[])].join('\n');
    try{await navigator.clipboard.writeText(text);el('copy-status').textContent='Copied.';}catch{const t=document.createElement('textarea');t.value=text;form.append(t);t.select();try{if(!document.execCommand('copy'))throw Error('copy failed');el('copy-status').textContent='Copied.';}catch{el('copy-status').textContent='Copy the selected text manually.';return;}t.remove();}
  });calculate();
 })();
