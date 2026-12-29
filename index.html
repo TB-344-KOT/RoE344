@@ -415,14 +415,32 @@
 <script>
   // Add a language here; Google supplies the translations dynamically.
   const languages = [
-    ['en', '🇬🇧 EN (Original)', 'English'], ['de', '🇩🇪 DE', 'Deutsch'],
-    ['fr', '🇫🇷 FR', 'Français'], ['ru', '🇷🇺 RU', 'Русский'],
-    ['uk', '🇺🇦 UK', 'Українська'], ['es', '🇪🇸 ES', 'Español'],
-    ['pt', '🇵🇹 PT', 'Português'], ['tr', '🇹🇷 TR', 'Türkçe'],
-    ['it', '🇮🇹 IT', 'Italiano'], ['el', '🇬🇷 EL', 'Ελληνικά'],
-    ['pl', '🇵🇱 PL', 'Polski'], ['nl', '🇳🇱 NL', 'Nederlands'],
-    ['ar', '🇸🇦 AR', 'العربية'], ['ro', '🇷🇴 RO', 'Română'], ['ms', '🇲🇾 MS', 'Bahasa Melayu'],
-    ['os', 'OS', 'Ирон æвзаг'], ['hr', '🇭🇷 HR', 'Hrvatski'], ['hu', '🇭🇺 HU', 'Magyar']
+    ["en", "🇬🇧 EN (Original)", "English"], ["de", "🇩🇪 DE", "Deutsch"],
+    ["ru", "🇷🇺 RU", "Русский"], ["fr", "🇫🇷 FR", "Français"],
+    ["es", "🇪🇸 ES", "Español"], ["it", "🇮🇹 IT", "Italiano"],
+    ["pt", "🇵🇹 PT", "Português"], ["nl", "🇳🇱 NL", "Nederlands"],
+    ["lb", "🇱🇺 LB", "Lëtzebuergesch"], ["fy", "FY", "Frysk"],
+    ["ga", "🇮🇪 GA", "Gaeilge"], ["gd", "🏴󠁧󠁢󠁳󠁣󠁴󠁿 GD", "Gàidhlig"],
+    ["cy", "🏴󠁧󠁢󠁷󠁬󠁳󠁿 CY", "Cymraeg"], ["br", "BR", "Brezhoneg"],
+    ["ca", "CA", "Català"], ["eu", "EU", "Euskara"],
+    ["gl", "GL", "Galego"], ["co", "CO", "Corsu"],
+    ["mt", "🇲🇹 MT", "Malti"], ["uk", "🇺🇦 UK", "Українська"],
+    ["be", "🇧🇾 BE", "Беларуская"], ["pl", "🇵🇱 PL", "Polski"],
+    ["cs", "🇨🇿 CS", "Čeština"], ["sk", "🇸🇰 SK", "Slovenčina"],
+    ["hu", "🇭🇺 HU", "Magyar"], ["ro", "🇷🇴 RO", "Română"],
+    ["hr", "🇭🇷 HR", "Hrvatski"], ["sr", "🇷🇸 SR", "Српски"],
+    ["bs", "🇧🇦 BS", "Bosanski"], ["sl", "🇸🇮 SL", "Slovenščina"],
+    ["mk", "🇲🇰 MK", "Македонски"], ["bg", "🇧🇬 BG", "Български"],
+    ["sq", "🇦🇱 SQ", "Shqip"], ["el", "🇬🇷 EL", "Ελληνικά"],
+    ["tr", "🇹🇷 TR", "Türkçe"], ["hy", "🇦🇲 HY", "Հայերեն"],
+    ["ka", "🇬🇪 KA", "ქართული"], ["az", "🇦🇿 AZ", "Azərbaycanca"],
+    ["os", "OS", "Ирон æвзаг"], ["da", "🇩🇰 DA", "Dansk"],
+    ["sv", "🇸🇪 SV", "Svenska"], ["no", "🇳🇴 NO", "Norsk"],
+    ["is", "🇮🇸 IS", "Íslenska"], ["fo", "🇫🇴 FO", "Føroyskt"],
+    ["fi", "🇫🇮 FI", "Suomi"], ["et", "🇪🇪 ET", "Eesti"],
+    ["lv", "🇱🇻 LV", "Latviešu"], ["lt", "🇱🇹 LT", "Lietuvių"],
+    ["yi", "YI", "ייִדיש"], ["rom", "ROM", "Romani"],
+    ["ar", "🇸🇦 AR", "العربية"], ["ms", "🇲🇾 MS", "Bahasa Melayu"]
   ];
   const valid = code => languages.some(item => item[0] === code);
   const status = document.getElementById('translation-status');
