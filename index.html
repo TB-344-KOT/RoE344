@@ -149,6 +149,24 @@
   @media (max-width: 480px) { body { padding: 10px; } details { padding: 10px; } h1 { font-size: 1.3rem; } th, td { padding: 6px; } }
   .creator-warning { border-color: #d99a45; background: rgba(217,154,69,0.09); }
   .creator-warning summary { color: #efb86c; }
+
+  .calc { border-color: var(--accent); }
+  .calc h3 { font-size: 1rem; margin: 18px 0 8px; color: var(--accent); }
+  .calc-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 14px; }
+  .calc label { display:grid; gap:4px; font-size:.88rem; }
+  .calc input[type=number] { width:100%; min-width:0; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:5px; padding:8px;font-size:1rem;font-variant-numeric:tabular-nums; }
+  .calc .check { display:flex; align-items:center; gap:8px; margin:12px 0; }
+  .calc .rate { color:var(--muted); font-size:.75rem; }
+  .calc .result { background:var(--accent-dim); border:1px solid var(--accent);padding:12px;border-radius:8px;margin:12px 0; }
+  .calc .result dl { display:grid;grid-template-columns:1fr auto;gap:6px; margin:0; }
+  .calc dd { margin:0; text-align:end;font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  .calc .total { font-weight:700;color:var(--accent); }
+  .calc .actions { display:flex;gap:8px;flex-wrap:wrap; }
+  .calc .actions button { cursor:pointer; padding:8px 12px; color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:6px; }
+  .calc .actions button:hover { border-color:var(--accent); }
+  .calc .small-note { font-size:.83rem;color:var(--muted); }
+  .calc input[aria-invalid=true] { border-color:#ff8a7a; }
+  .calc .table-scroll input {min-width:100px;}
 </style>
 </head>
 <body>
@@ -315,6 +333,38 @@
 <tr><td>Level 9</td><td>720</td><td>–</td><td>–</td></tr>
 </table></div>
 </details>
+
+<details id="compensation-calculator" class="calc">
+<summary>🧮 Compensation calculator</summary>
+<p>Enter the actual losses from the battle report. This calculator uses the compensation table above. It does not determine whether an attack violates the rules. Requests must be reasonable and made within 24 hours (rule 7.1).</p>
+<form id="cc-form" novalidate>
+<h3>Hero, captains, portals and other losses</h3>
+<div class="calc-grid"><label for="cc-levels"><span>Hero and captain levels (sum of affected levels)</span><span class="rate">1,200 silver per level</span><input id="cc-levels" name="levels" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-portals"><span>Portals lost</span><span class="rate">2,000,000 silver each</span><input id="cc-portals" name="portals" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-gold"><span>Gold lost (units)</span><span class="rate">2,000 silver per unit</span><input id="cc-gold" name="gold" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-tar"><span>Tar lost (units)</span><span class="rate">2,000 silver per unit</span><input id="cc-tar" name="tar" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-siege"><span>Siege engines lost</span><span class="rate">400 silver each</span><input id="cc-siege" name="siege" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-merc"><span>Mercenaries lost</span><span class="rate">400 silver each</span><input id="cc-merc" name="merc" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-fortSilver"><span>Clan forts — silver option</span><span class="rate">100,000,000 silver each</span><input id="cc-fortSilver" name="fortSilver" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-fortRes"><span>Clan forts — resource option</span><span class="rate">30,000,000 resources each</span><input id="cc-fortRes" name="fortRes" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-capital"><span>Clan capital</span><span class="rate">500,000,000 silver each</span><input id="cc-capital" name="capital" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-building"><span>Other clan buildings</span><span class="rate">3,000,000 silver each</span><input id="cc-building" name="building" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></div>
+<p class="small-note">For several affected heroes or captains, add their levels. For gold and tar, the calculator applies the published 1,000 = 2,000,000 rate proportionally; confirm any rounding with the other party or the Court. For each fort, choose silver OR resources, never both. The table does not specify the split of the 30 million resources between the four resource types.</p>
+<h3>Troop losses</h3>
+<div class="table-scroll"><table><thead><tr><th>Level</th><th>Guard / specialist rate (silver)</th><th>Lost guards + specialists</th><th>Monster rate (silver)</th><th>Lost monsters</th></tr></thead><tbody><tr><th scope="row">Level 1</th><td>80</td><td><label for="cc-g1"><span>Quantity</span><input id="cc-g1" name="g1" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td><td>—</td><td>—</td></tr><tr><th scope="row">Level 2</th><td>160</td><td><label for="cc-g2"><span>Quantity</span><input id="cc-g2" name="g2" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td><td>—</td><td>—</td></tr><tr><th scope="row">Level 3</th><td>240</td><td><label for="cc-g3"><span>Quantity</span><input id="cc-g3" name="g3" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td><td>2,600</td><td><label for="cc-m3"><span>Quantity</span><input id="cc-m3" name="m3" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td></tr><tr><th scope="row">Level 4</th><td>320</td><td><label for="cc-g4"><span>Quantity</span><input id="cc-g4" name="g4" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td><td>4,800</td><td><label for="cc-m4"><span>Quantity</span><input id="cc-m4" name="m4" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td></tr><tr><th scope="row">Level 5</th><td>400</td><td><label for="cc-g5"><span>Quantity</span><input id="cc-g5" name="g5" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td><td>7,040</td><td><label for="cc-m5"><span>Quantity</span><input id="cc-m5" name="m5" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td></tr><tr><th scope="row">Level 6</th><td>480</td><td><label for="cc-g6"><span>Quantity</span><input id="cc-g6" name="g6" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td><td>9,320</td><td><label for="cc-m6"><span>Quantity</span><input id="cc-m6" name="m6" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td></tr><tr><th scope="row">Level 7</th><td>560</td><td><label for="cc-g7"><span>Quantity</span><input id="cc-g7" name="g7" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td><td>11,640</td><td><label for="cc-m7"><span>Quantity</span><input id="cc-m7" name="m7" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td></tr><tr><th scope="row">Level 8</th><td>640</td><td><label for="cc-g8"><span>Quantity</span><input id="cc-g8" name="g8" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td><td>14,000</td><td><label for="cc-m8"><span>Quantity</span><input id="cc-m8" name="m8" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td></tr><tr><th scope="row">Level 9</th><td>720</td><td><label for="cc-g9"><span>Quantity</span><input id="cc-g9" name="g9" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td><td>16,400</td><td><label for="cc-m9"><span>Quantity</span><input id="cc-m9" name="m9" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td></tr></tbody></table></div>
+<h3>Resources to be returned in full</h3>
+<div class="calc-grid"><label for="cc-resWood"><span>Wood</span><input id="cc-resWood" name="resWood" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-resIron"><span>Iron</span><input id="cc-resIron" name="resIron" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-resStone"><span>Stone</span><input id="cc-resStone" name="resStone" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-resFood"><span>Food</span><input id="cc-resFood" name="resFood" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-resSilver"><span>Silver</span><input id="cc-resSilver" name="resSilver" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></div>
+<p class="small-note">Enter exact stolen amounts, not their silver equivalent. Silver returned is included once in the silver subtotal. Gold and tar must be entered above, not as resources here.</p>
+<label class="check"><input type="checkbox" id="cc-fee"> <span>Add the 10% Court fee (rule 7.5; only if awarded by the Court)</span></label>
+<div id="cc-error" role="alert" class="warn-text" hidden>Use whole numbers between 0 and 999,999,999,999.</div>
+<div class="result" aria-live="polite">
+<dl>
+<dt>Compensation according to rates (silver)</dt><dd id="cc-tariff" class="notranslate" translate="no">0</dd>
+<dt>Stolen silver to return</dt><dd id="cc-silverreturn" class="notranslate" translate="no">0</dd>
+<dt>Silver award subtotal</dt><dd id="cc-subtotal" class="notranslate" translate="no">0</dd>
+<dt>Court fee (additional)</dt><dd id="cc-court" class="notranslate" translate="no">0</dd>
+<dt class="total">Total silver payable</dt><dd id="cc-total" class="total notranslate" translate="no">0</dd>
+<dt>Wood to return</dt><dd id="cc-outwood" class="notranslate" translate="no">0</dd>
+<dt>Iron to return</dt><dd id="cc-outiron" class="notranslate" translate="no">0</dd>
+<dt>Stone to return</dt><dd id="cc-outstone" class="notranslate" translate="no">0</dd>
+<dt>Food to return</dt><dd id="cc-outfood" class="notranslate" translate="no">0</dd>
+<dt>Additional fort resources (allocation to be agreed)</dt><dd id="cc-fortresources" class="notranslate" translate="no">0</dd>
+</dl></div>
+<p class="small-note">The Court fee is calculated on the total silver awarded, including returned silver when awarded. Non-silver resource returns and the fort resource alternative are not converted into silver. Check the calculation against the applicable rules and actual Court decision.</p>
+<div class="actions"><button type="reset">Reset</button><button type="button" id="cc-copy">Copy calculation</button></div><div id="cc-copy-status" role="status"></div>
+</form>
+</details>
 <details class="creator-warning" open>
 <summary>⚠️ Comment from the creator of this page</summary>
 <p><em>Personal safety advice — not an official rule.</em></p>
@@ -350,7 +400,7 @@
     ['it', '🇮🇹 IT', 'Italiano'], ['el', '🇬🇷 EL', 'Ελληνικά'],
     ['pl', '🇵🇱 PL', 'Polski'], ['nl', '🇳🇱 NL', 'Nederlands'],
     ['ar', '🇸🇦 AR', 'العربية'], ['ro', '🇷🇴 RO', 'Română'], ['ms', '🇲🇾 MS', 'Bahasa Melayu'],
-    ['os', 'OS', 'Ирон æвзаг']
+    ['os', 'OS', 'Ирон æвзаг'], ['hr', '🇭🇷 HR', 'Hrvatski'], ['hu', '🇭🇺 HU', 'Magyar']
   ];
   const valid = code => languages.some(item => item[0] === code);
   const status = document.getElementById('translation-status');
@@ -450,7 +500,7 @@
         }, 8000);
       } else if (loadFailed || Date.now() >= deadline) {
         pendingLanguage = null; mark(cookieLanguage());
-        status.textContent = 'Google Translate is unavailable. Check your browser/network filters, then reload and try again.';
+        status.textContent = combo() ? 'This language is not available in the current Google Translate widget.' : 'Google Translate is unavailable. Check your browser/network filters, then reload and try again.';
       } else setTimeout(apply, 200);
     }
     apply();
@@ -486,7 +536,7 @@
       }
     }
   }
-  const statusWords = {en:['match','matches','sections'],de:['Treffer','Treffer','Abschnitte'],fr:['résultat','résultats','sections'],ru:['совпадение','совпадений','разделов'],uk:['збіг','збігів','розділів'],es:['coincidencia','coincidencias','secciones'],pt:['resultado','resultados','seções'],tr:['eşleşme','eşleşme','bölüm'],it:['risultato','risultati','sezioni'],el:['αποτέλεσμα','αποτελέσματα','ενότητες'],pl:['wynik','wyniki','sekcji'],nl:['treffer','treffers','secties'],ar:['نتيجة','نتائج','أقسام'],ro:['rezultat','rezultate','secțiuni']};
+  const statusWords = {en:['match','matches','sections'],de:['Treffer','Treffer','Abschnitte'],fr:['résultat','résultats','sections'],ru:['совпадение','совпадений','разделов'],uk:['збіг','збігів','розділів'],es:['coincidencia','coincidencias','secciones'],pt:['resultado','resultados','seções'],tr:['eşleşme','eşleşme','bölüm'],it:['risultato','risultati','sezioni'],el:['αποτέλεσμα','αποτελέσματα','ενότητες'],pl:['wynik','wyniki','sekcji'],nl:['treffer','treffers','secties'],ar:['نتيجة','نتائج','أقسام'],ro:['rezultat','rezultate','secțiuni'],ms:['padanan','padanan','bahagian'],hr:['rezultat','rezultata','odjeljaka'],hu:['találat','találat','szakasz']};
   function occurrences(value, query) {
     const result = []; let start = 0, index;
     while ((index = normalize(value).indexOf(query, start)) !== -1) {
@@ -561,6 +611,40 @@
   document.body.appendChild(script);
   const preferred = savedLanguage();
   if (preferred !== 'en') translatePage(preferred);
+</script>
+
+<script>
+(() => {
+ const form=document.getElementById('cc-form'), fee=document.getElementById('cc-fee');
+ const rates={levels:1200n,portals:2000000n,gold:2000n,tar:2000n,siege:400n,merc:400n,fortSilver:100000000n,capital:500000000n,building:3000000n};
+ for(let i=1;i<=9;i++)rates['g'+i]=BigInt(i*80);
+ [2600,4800,7040,9320,11640,14000,16400].forEach((rate,i)=>rates['m'+(i+3)]=BigInt(rate));
+ let values={};
+ const el=id=>document.getElementById('cc-'+id);
+ const put=(id,v)=>{const s=v.toLocaleString('en-US');if(el(id).textContent!==s)el(id).textContent=s;};
+ function calculate(){
+   let valid=true; const v={};
+   for(const input of form.querySelectorAll('input[type=number]')){
+     const raw=input.value.trim(),ok=!input.validity.badInput&&(!raw||(/^\d+$/.test(raw)&&BigInt(raw)<=999999999999n));
+     input.setAttribute('aria-invalid',String(!ok)); if(!ok)valid=false;
+     v[input.name]=ok&&raw?BigInt(raw):0n;
+   }
+   el('error').hidden=valid;
+   if(!valid){for(const k of ['tariff','silverreturn','subtotal','court','total','outwood','outiron','outstone','outfood','fortresources'])el(k).textContent='—';values={};return;}
+   const tariff=Object.entries(rates).reduce((sum,[k,r])=>sum+v[k]*r,0n);
+   const subtotal=tariff+v.resSilver, court=fee.checked?subtotal/10n:0n;
+   const tenth=fee.checked?subtotal%10n:0n;
+   values={tariff,silverreturn:v.resSilver,subtotal,court,total:subtotal+court,outwood:v.resWood,outiron:v.resIron,outstone:v.resStone,outfood:v.resFood,fortresources:v.fortRes*30000000n};
+   for(const [k,n] of Object.entries(values))put(k,n);
+   if(tenth){el('court').textContent=court.toLocaleString('en-US')+'.'+tenth;el('total').textContent=(subtotal+court).toLocaleString('en-US')+'.'+tenth;}
+ }
+ form.addEventListener('input',calculate);form.addEventListener('reset',()=>setTimeout(calculate,0));form.addEventListener('submit',e=>e.preventDefault());
+ el('copy').addEventListener('click',async()=>{
+   if(!Object.keys(values).length)return;
+   const text=['K344 Compensation calculation',...Array.from(form.querySelectorAll('input[type=number]')).filter(i=>Number(i.value)>0).map(i=>{const row=i.closest('tr');return (row?row.querySelector('th').textContent+' '+(i.name[0]==='g'?'guards/specialists':'monsters'):i.closest('label').querySelector('span').textContent)+': '+i.value;}),...['tariff','silverreturn','subtotal','court','total','outwood','outiron','outstone','outfood','fortresources'].map(k=>el(k).previousElementSibling.textContent+': '+el(k).textContent)].join('\n');
+   try{await navigator.clipboard.writeText(text);el('copy-status').textContent='Copied.';}catch{const t=document.createElement('textarea');t.value=text;form.append(t);t.select();try{if(!document.execCommand('copy'))throw Error('copy failed');el('copy-status').textContent='Copied.';}catch{el('copy-status').textContent='Copy the selected text manually.';return;}t.remove();}
+ });calculate();
+})();
 </script>
 </body>
 </html>
