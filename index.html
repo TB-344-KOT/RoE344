@@ -1,1 +1,708 @@
 
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kingdom 344 – RoE &amp; Compensation</title>
+<link href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ctext y=%2752%27 font-size=%2752%27%3E%E2%9A%94%3C/text%3E%3C/svg%3E" rel="icon"/>
+<style>
+  :root {
+    --bg: #11141b;
+    --card: #1a1f2b;
+    --accent: #d4af37;
+    --accent-dim: rgba(212, 175, 55, 0.15);
+    --text: #e6e8ec;
+    --muted: #9aa3b2;
+    --border: #2c3444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 16px;
+    line-height: 1.55;
+  }
+  .container { max-width: 780px; margin: 0 auto; }
+  header {
+    text-align: center;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+  }
+  h1 { color: var(--accent); margin: 0 0 6px 0; font-size: 1.55rem; letter-spacing: 0.5px; }
+  .subtitle { color: var(--muted); font-size: 0.85rem; }
+  .notice-box {
+    background: var(--accent-dim);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  .lang-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+  .lang-btn {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.82rem;
+    transition: 0.15s;
+  }
+  .lang-btn:hover { border-color: var(--accent); }
+  .lang-btn.active {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+  }
+  .search-box {
+    width: 100%;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+  .search-box:focus { outline: none; border-color: var(--accent); }
+  details {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    padding: 12px 16px;
+  }
+  summary {
+    font-weight: 700;
+    font-size: 1.02rem;
+    cursor: pointer;
+    color: var(--accent);
+    list-style: none;
+    display: block;
+    position: relative;
+    padding-inline-end: 1.8em;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { position:absolute; inset-inline-end:0; top:0; content: "＋"; font-size: 1.1rem; color: var(--muted); }
+  details[open] summary::after { content: "－"; }
+  details[open] summary {
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  p, ul { margin: 0 0 10px 0; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  .rule-num { color: var(--accent); font-weight: bold; }
+  .warn-text { color: #ff8a7a; font-weight: 600; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 0.92rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  th { background: rgba(255,255,255,0.04); color: var(--accent); }
+  footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 24px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  body { top: 0 !important; }
+  iframe.goog-te-banner-frame, iframe.VIpgJd-ZVi9od-ORHb-OEVmcd { display: none !important; }
+  #translation-status { text-align: center; color: var(--muted); font-size: .85rem; margin-bottom: 12px; }
+  #translation-status:empty { display: none; }
+  .lang-btn[aria-busy="true"] { opacity: .65; }
+  ::highlight(roe-search) { background: #ffe36b; color: #151515; }
+  .search-context { outline: 1px solid #d4af37; outline-offset: 2px; background: rgba(212,175,55,.15); }
+  #search-status { color: var(--muted); font-size: .85rem; margin: -8px 0 12px; }
+  #search-status:empty { display: none; }
+  details[hidden] { display: none; }
+  #google_translate_element { position:absolute !important; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .protected-term { unicode-bidi: isolate; direction: ltr; }
+  [dir="rtl"] .search-box { text-align: right; }
+  .lang-bar { direction: ltr; }
+  .table-scroll { overflow-x: auto; max-width: 100%; }
+  [dir="rtl"] details, [dir="rtl"] .search-box { text-align: right; }
+  ul { padding: 0; padding-inline-start: 20px; }
+  th, td { text-align: start; }
+  @media (max-width: 480px) { body { padding: 10px; } details { padding: 10px; } h1 { font-size: 1.3rem; } th, td { padding: 6px; } }
+  .creator-warning { border-color: #d99a45; background: rgba(217,154,69,0.09); }
+  .creator-warning summary { color: #efb86c; }
+
+  .calc { border-color: var(--accent); }
+  .calc h3 { font-size: 1rem; margin: 18px 0 8px; color: var(--accent); }
+  .calc-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 14px; }
+  .calc label { display:grid; gap:4px; font-size:.88rem; }
+  .calc input[type=number] { width:100%; min-width:0; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:5px; padding:8px;font-size:1rem;font-variant-numeric:tabular-nums; }
+  .calc .check { display:flex; align-items:center; gap:8px; margin:12px 0; }
+  .calc .rate { color:var(--muted); font-size:.75rem; }
+  .calc .result { background:var(--accent-dim); border:1px solid var(--accent);padding:12px;border-radius:8px;margin:12px 0; }
+  .calc .result dl { display:grid;grid-template-columns:1fr auto;gap:6px; margin:0; }
+  .calc dd { margin:0; text-align:end;font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  .calc .total { font-weight:700;color:var(--accent); }
+  .calc .actions { display:flex;gap:8px;flex-wrap:wrap; }
+  .calc .actions button { cursor:pointer; padding:8px 12px; color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:6px; }
+  .calc .actions button:hover { border-color:var(--accent); }
+  .calc .small-note { font-size:.83rem;color:var(--muted); }
+  .calc input[aria-invalid=true] { border-color:#ff8a7a; }
+  .calc .table-scroll input {min-width:100px;}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>⚔️ KINGDOM 344 – RULES OF ENGAGEMENT</h1>
+<div class="subtitle">Official Rules of Engagement for Kingdom 344 • <span class="notranslate protected-term" dir="ltr" translate="no">UKP</span> (<span class="notranslate protected-term" dir="ltr" translate="no">K344–347</span>) • Compensation for Rule Violations</div>
+</header>
+<div class="notice-box">
+    Required clan tags: Display <strong class="notranslate protected-term" dir="ltr" translate="no">“ROE344”</strong> &amp; <strong class="notranslate protected-term" dir="ltr" translate="no">“Respect UKP”</strong> in your clan description.
+  </div>
+<div aria-label="Language" class="lang-bar notranslate" id="languageBar" role="group" translate="no"></div>
+<div aria-live="polite" id="translation-status" role="status"></div>
+<noscript>JavaScript is required for translation and search.</noscript>
+<input class="search-box" id="searchInput" oninput="filterRules(true)" placeholder="🔍 Search rules (e.g. Portal, 50%, Silver, Capitol, KvK)..." type="text"/>
+<div aria-live="polite" class="notranslate" id="search-status" role="status" translate="no"></div>
+<div id="rules-container">
+<details open="">
+<summary>0. General &amp; Definitions</summary>
+<p>Every clan in Kingdom 344 must display <strong class="notranslate protected-term" dir="ltr" translate="no">“ROE344”</strong> in its clan description to confirm that it accepts and follows the <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span>. Members of clans that do not display “<span class="notranslate protected-term" dir="ltr" translate="no">ROE344</span>” are <strong>not protected</strong> under these rules.</p>
+<ul>
+<li><strong>Hostile Portal:</strong> A portal from which an attack against your clan originated. The portal owner does not have to be the same as the player who launched the attack.</li>
+<li><strong>Defensive Reinforcement:</strong> Troops sent to defend another player's city.</li>
+<li><strong>Offensive Reinforcement:</strong> Troops sent to support an attacking player.</li>
+<li><strong>Might:</strong> A player's might at the time of attack.</li>
+<li><strong>Outlaw:</strong> A player who loses <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> protection due to one or more rule violations, or who ignores or refuses to follow <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> rules.</li>
+<li><strong>Reset:</strong> The daily time when in-game events and activities refresh and new event cycles begin.</li>
+<li><strong>Resource Tile:</strong> Includes but is not limited to sawmills (lumber), iron mines, quarries (stone), farms (food), villages (silver), gold mines and dragon mounds (gold) and wellsprings (tar). Crypts, arenas, and monsters are not considered resource tiles.</li>
+<li><strong>Senator:</strong> A player who places in the top 100 of the most recent Clash of Thrones (<span class="notranslate protected-term" dir="ltr" translate="no">COT</span>). Retains voting rights until the next <span class="notranslate protected-term" dir="ltr" translate="no">COT</span> concludes.</li>
+<li><strong>Diplomat:</strong> An official appointed by a clan to represent its interests, negotiate treaties, and manage relations with other clans.</li>
+<li><strong>Top 50 Player:</strong> One of the 50 players with the highest might in the kingdom, based on rankings at the time of attack.</li>
+</ul>
+</details>
+<details>
+<summary>1. Player vs Player (<span class="notranslate protected-term" dir="ltr" translate="no">PvP</span>) and Combat Rules</summary>
+<p><span class="rule-num">1.1</span> <span class="notranslate protected-term" dir="ltr" translate="no">PvP</span> attacks are only permitted during the following official <span class="notranslate protected-term" dir="ltr" translate="no">PvP</span> events:</p>
+<ul>
+<li>Clash of Thrones (<span class="notranslate protected-term" dir="ltr" translate="no">COT</span>)</li>
+<li>Ruthless Slaughter</li>
+<li>Thirst for Battle</li>
+<li>Conqueror's Revival</li>
+</ul>
+<p><span class="rule-num">1.2 50% MIGHT RULE:</span> Targets must have at least <strong>50% of the attacker's might</strong>, except where Section 1.3 applies.</p>
+<p><span class="rule-num">1.3</span> Players ranked in the <strong>Top 50 might</strong> in the kingdom may directly attack other Top 50 players. The 50% might restriction does not apply (excludes portals and offensive reinforcements).</p>
+<p><span class="rule-num">1.4</span> Offensive reinforcements must individually meet the 50% might requirement.</p>
+<p><span class="rule-num">1.5</span> Defensive reinforcements have no might restrictions.</p>
+<p><span class="rule-num">1.6</span> Attackers are responsible for <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> violations. Both offensive reinforcement participants and the attack leader share responsibility.</p>
+<p><span class="rule-num">1.7</span> Every attacked player is entitled to a single counterattack, regardless of might. This includes retaliation against the lead attacker and each of the offensive reinforcements. The original attacker and their reinforcements do not receive an additional attack afterwards. A battle report of the original attack should be presented as proof.</p>
+<p><span class="rule-num">1.8</span> The use of <strong><span class="notranslate protected-term" dir="ltr" translate="no">Faron</span></strong> as a hero to influence or change voting outcomes during Clash of Thrones is prohibited.</p>
+</details>
+<details>
+<summary>2. Protected Players and Buildings</summary>
+<p><span class="rule-num">2.1</span> Attacking clan buildings is prohibited. This includes clan Capitols and clan forts.</p>
+</details>
+<details>
+<summary>3. Portals</summary>
+<p><span class="rule-num">3.1</span> Attacking active event portals is prohibited unless the portal becomes hostile.</p>
+<p><span class="rule-num">3.2</span> Event portals become open for attack once the event has ended (at reset). Attacks cannot be launched before the event ends.</p>
+<p><span class="rule-num">3.3</span> Hostile portals can be attacked and closed by anyone, regardless of ownership or might restrictions. The portal owner may request compensation from the co-clan member who launched the original attack.</p>
+<p><span class="rule-num">3.4</span> Non-hostile portals located on clan territory cannot be attacked.</p>
+<p><span class="rule-num">3.5</span> All other non-hostile portals may be attacked, provided might restrictions are followed.</p>
+<p><span class="rule-num">3.6</span> Portals may be attacked without might restrictions if the owner’s city exceeds the protected gold ingot limit. This exception does not apply to active event portals or portals located on clan territory.</p>
+</details>
+<details>
+<summary>4. Resource Tiles</summary>
+<p><span class="rule-num">4.1</span> All resource tiles located on clan territory belong to that clan.</p>
+<p><span class="rule-num">4.2</span> Permission from the owning clan is required before attacking, occupying, or gathering resources from tiles within its territory.</p>
+<p><span class="rule-num">4.3</span> Player-created resource tiles belong to their creator, whether located inside or outside clan territory. Permission from the creator is required before occupying or gathering from these mines.</p>
+<p><span class="rule-num">4.4</span> All other resource tiles are available on a first-arrival basis. The first player to arrive at a resource tile has the right to continue gathering resources until they voluntarily leave or the resource is depleted. No attacks are permitted while the resource tile is occupied.</p>
+<p><span class="rule-num">4.5</span> Players illegally occupying resource tiles may be attacked without might restrictions.</p>
+</details>
+<details>
+<summary>5. Royal Treasury Gold Ingots (Tax Collection)</summary>
+<p><span class="rule-num">5.1</span> Cities holding more gold ingots (tax) than their protected limit may be attacked at any time for tax collection; might restrictions do not apply. Once excess gold has been collected, further attacks for additional resources are prohibited.</p>
+<p><span class="rule-num">5.2</span> Cities must be scouted by the attacker and a <strong>scout report obtained as proof</strong> that the city is above its protected gold ingot limit. The attacked player has 2 days (48 hours) from the time of the attack to dispute the tax collection.</p>
+<p><span class="rule-num">5.3</span> Each city's protected gold ingot limit is based on its Capitol level (~24 hours of production):</p>
+<div class="table-scroll"><table>
+<tr><th>Capitol Level</th><th>Max Protected Gold Ingots (Tax)</th></tr>
+<tr><td>Capitol 1–20</td><td>1,000</td></tr>
+<tr><td>Capitol 21–25</td><td>14,400</td></tr>
+<tr><td>Capitol 26–30</td><td>21,600</td></tr>
+<tr><td>Capitol 31–35</td><td>28,800</td></tr>
+<tr><td>Capitol 36–40</td><td>34,800</td></tr>
+<tr><td>Capitol 41–50</td><td>43,200</td></tr>
+</table></div>
+</details>
+<details>
+<summary>6. Governance and Amendment Process</summary>
+<p><span class="rule-num">6.1 Senate Responsibilities:</span> The Senate is responsible for managing and making changes to the <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span>.</p>
+<p><span class="rule-num">6.2 Proposal Process:</span> Any senator can suggest a change to the <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span>. Once at least 10 senators support the proposal, it must be put to a vote.</p>
+<p><span class="rule-num">6.3</span> VOTING PROCESS: All proposals supported by at least 10 senators will be put to a vote. Voting will remain open for 24 hours. An amendment passes if:</p>
+<ul>
+<li>More than half of the votes cast are in favour at the end of the 24hr voting period, <strong>OR</strong></li>
+<li>It receives 51 votes in favour before the 24hr voting period ends.</li>
+</ul>
+<p><span class="rule-num">6.4</span> No individual, including the King, may change, remove or introduce <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> rules independently. All changes must follow the amendment process above.</p>
+</details>
+<details>
+<summary>7. Dispute Process and Judiciary/Court System</summary>
+<p><span class="rule-num">7.1</span> Players who wish to dispute an attack (plaintiff) must first contact the accused player (defendant) by DM to discuss the incident. Players should make every effort to resolve disputes between themselves. Disputes and requests for compensation must be made within 24 hrs of the attack. All compensation requests must be reasonable. Refer to <span class="notranslate protected-term" dir="ltr" translate="no">K344_COMPENSATION</span> for compensation guidelines.</p>
+<p><span class="rule-num">7.2</span> If the players cannot reach an agreement, the dispute may be brought to their own or the defendant’s clan leader for help. If no resolution is reached within a further 24 hrs, the dispute may be submitted to the Court.</p>
+<p><span class="rule-num">7.3</span> Submit cases at <strong>COURT/<span class="notranslate protected-term" dir="ltr" translate="no">K344</span></strong> including:</p>
+<ul>
+<li>A copy of the battle report</li>
+<li>Time and date of the first DM to the defendant</li>
+<li>A summary of the discussions with the defendant and clan leaders, including any attempts to resolve the dispute</li>
+</ul>
+<p><span class="rule-num">7.4</span> The Court (see Section 7.9) will have 12-24hrs to review the case and reach a ruling, with at least 3 of the 5 court members required to agree. The ruling will be submitted to the judge, who will review it and deliver the final decision on behalf of the court.</p>
+<p><span class="rule-num">7.5</span> Each participating court member receives an equal share of a <strong>court fee totaling 10% of the silver awarded</strong> in compensation (paid by the liable player in addition to compensation).</p>
+<p><span class="rule-num">7.6</span> If the required compensation and Court fees are not paid within the timeframe set by the Court, the liable player will be declared an outlaw.</p>
+<p><span class="rule-num">7.7</span> In cases of extreme or blatant violations, the King has the authority to declare a player or clan an Outlaw.</p>
+<p><span class="rule-num">7.8</span> The Court and the King determine when outlaw status is lifted (King has final authority).</p>
+<p><span class="rule-num">7.9</span> The Court will consist of 5 Senate members, with one representative from each of the five largest clans represented in the senate and one judge (the Quaestor, appointed by the king). In the event of a ranking tie, the clan with the highest total <span class="notranslate protected-term" dir="ltr" translate="no">COT</span> points will receive the position.</p><p><span class="rule-num">7.10</span> Each of the 5 eligible clans will select one player to represent their clan for the court. This player must either be the clan leader or a diplomat. All members must be fair, unbiased and act in the best interests of the kingdom.</p>
+</details>
+<details>
+<summary>8. Senate Conduct</summary>
+<p><span class="rule-num">8.1</span> Spamming, bullying, harassment, or inappropriate behaviour in the senate or vote chat will not be tolerated.</p>
+<p><span class="rule-num">8.2</span> If a senator is accused of repeatedly abusing the senate or voting chat, a vote will be held. If more than 50% of votes cast within a 24 hour period are in favour of removal, the senator may be removed from the chat. The senator in question may be muted during the voting period. If removed, they will lose all proposal and voting privileges and will not be eligible to return until they earn their senate seat again at the next <span class="notranslate protected-term" dir="ltr" translate="no">COT</span>.</p>
+</details>
+<details>
+<summary>9. City Placement and <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> Protection</summary>
+<p><span class="rule-num">9.1</span> Cities must be located within their clan's territory to receive <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> protection. Cities outside clan territory are unprotected, even if relocation is temporary.</p>
+<p><span class="rule-num">9.2</span> Players who cannot afford a teleporter must notify their clan leader and request help. Clan leadership should make reasonable efforts to assist with relocation. Until relocated, the city remains unprotected.</p>
+<p><span class="rule-num">9.3</span> All clan members must continue to adhere to the <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> regardless of their city’s location. Being outside clan territory does not exempt anyone from <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> rules or responsibilities.</p><p><span class="rule-num">9.4</span> <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> violations committed outside clan territory are still subject to the dispute process. Returning to clan territory does not erase previous violations, disputes or compensation obligations.</p>
+<p><span class="rule-num">9.5</span> EXCEPTION: During <span class="notranslate protected-term" dir="ltr" translate="no">COT</span> and Clash of Kingdoms (<span class="notranslate protected-term" dir="ltr" translate="no">KvK</span>), the city placement requirement in 9.1 is suspended. All players belonging to <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> compliant clans receive <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> protection, regardless of city location.</p><p><span class="rule-num">9.6</span> If clan territory is reduced due to a fort being attacked, cities that were within clan territory before the loss will retain <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> protection until the fort is repaired. If the fort is removed from the map, those cities lose <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> protection.</p><p><span class="rule-num">9.7</span> Since clan territory borders can fluctuate, cities located within 6 tiles from their clan’s territory will remain protected under the <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span>.</p>
+</details>
+<details>
+<summary>10. Open Kingdom &amp; United Kingdom Pact (<span class="notranslate protected-term" dir="ltr" translate="no">UKP</span>: <span class="notranslate protected-term" dir="ltr" translate="no">K344–347</span>)</summary>
+<p><span class="rule-num">10.1</span> Amendment to Section 1 (<span class="notranslate protected-term" dir="ltr" translate="no">PvP</span>) – Clash of Kingdoms (<span class="notranslate protected-term" dir="ltr" translate="no">KvK</span>) Exception: During Clash of Kingdoms (<span class="notranslate protected-term" dir="ltr" translate="no">KvK</span>), all attacks against players and clans within <span class="notranslate protected-term" dir="ltr" translate="no">K344</span> are prohibited, including attacks made for tax collection purposes. This restriction applies even when <span class="notranslate protected-term" dir="ltr" translate="no">KvK</span> overlaps with an official <span class="notranslate protected-term" dir="ltr" translate="no">PvP</span> event. During <span class="notranslate protected-term" dir="ltr" translate="no">KvK</span>, the kingdom should stand united and focus its efforts on attacking opposing kingdoms rather than fighting each other.</p>
+<p><span class="rule-num">10.2</span> Kingdom 344 has agreed to basic rules when interacting with other kingdoms. Clans must display “<span class="notranslate protected-term" dir="ltr" translate="no">Respect UKP</span>” in the top line of their description, alongside <span class="notranslate protected-term" dir="ltr" translate="no">ROE344</span>, to acknowledge acceptance of this agreement.</p>
+
+
+</details>
+<details><summary><span class="notranslate protected-term" dir="ltr" translate="no">UKP</span> – Open Kingdom and United Kingdom Pact (<span class="notranslate protected-term" dir="ltr" translate="no">K344</span>–347)</summary>
+<p><span class="rule-num">1.1</span> Kingdoms 344, 345, 346, 347 have agreed to basic rules when interacting with other kingdoms. Clans must display "<span class="notranslate protected-term" dir="ltr" translate="no">UKP</span>" in the top line of their description, to acknowledge acceptance of this agreement.</p>
+<p><span class="rule-num">1.2</span> Attacking or scouting clan buildings, forts and memorial portals belonging to other kingdoms is strictly prohibited, this includes player created resources, unless authorized by the King.</p>
+<p><span class="rule-num">1.3</span> Event portals are protected from attacks and scouts outside of <span class="notranslate protected-term" dir="ltr" translate="no">KvK</span>. During <span class="notranslate protected-term" dir="ltr" translate="no">KvK</span> this is lifted and event portals are open for attack.</p>
+<p><span class="rule-num">1.4</span> All violations must be reported to the Kings immediately. The offending clan will not be required to pay compensation. Instead, the affected Kingdom may retaliate against the offending Clan.</p>
+<p><span class="rule-num">1.5</span> The transgressing clan is open to attack from the affected retaliating Kingdom, under which circumstances the retaliation period is set by both Kings in line with the transgression and no defensive support from other clans will be allowed, only for the period set by both Kings.</p>
+</details><details><summary>Warning for Open Kingdom</summary><p>The <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> only applies within Kingdom 344. While our players are protected under the <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> and expected to follow its rules, players from other kingdoms are not bound by our rules and may attack freely when the kingdom is open. Attacks from outside the kingdom are not subject to the court/dispute process.</p><p>Despite the <span class="notranslate protected-term" dir="ltr" translate="no">UKP</span> agreement, assume nothing is safe from outside attacks, this includes but is not limited to cities, crypts, clan buildings, all portals and resources tiles etc. Protect yourself and your clan and prepare accordingly by keeping resources below protected limits, pay your taxes, close your portals, and keep your troops dead, hidden in forts (which are not guaranteed to be safe), or reinforced with a clan member. If you cannot take these precautions, use a bubble for protection.</p><p>Give the other kingdoms nothing when they attack. Show them Kingdom 344 will not be their farm. Do not rely on <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> to protect you from outside attacks.</p></details><details>
+<summary>💰 <span class="notranslate protected-term" dir="ltr" translate="no">K344</span> Compensation Table</summary>
+<div class="table-scroll"><table>
+<tr><th>Loss Type</th><th>Compensation Rate</th></tr>
+<tr><td>Hero &amp; Captains</td><td>1,200 silver per level of hero or captain (ex: Level 102 Hero/Captain = 122,400 silver)</td></tr>
+<tr><td>Portals</td><td>2M silver</td></tr>
+<tr><td>Resources</td><td>Returned in full</td></tr>
+<tr><td>Gold &amp; Tar</td><td>1k = 2M silver</td></tr>
+<tr><td>Siege Engines</td><td>400 silver per loss</td></tr>
+<tr><td>Mercenaries</td><td>400 silver per loss</td></tr>
+<tr><td>Clan Forts</td><td>30M resources (stone, wood, iron, food) OR 100M silver</td></tr>
+<tr><td>Clan Capital</td><td>500M silver</td></tr>
+<tr><td>Other Clan Buildings</td><td>3M silver</td></tr>
+</table></div>
+<div class="table-scroll"><table>
+<tr><th>Guards &amp; Specialists (per troop)</th><th>Silver</th><th>Monsters (per unit)</th><th>Silver</th></tr>
+<tr><td>Level 1</td><td>80</td><td>Level 3</td><td>2,600</td></tr>
+<tr><td>Level 2</td><td>160</td><td>Level 4</td><td>4,800</td></tr>
+<tr><td>Level 3</td><td>240</td><td>Level 5</td><td>7,040</td></tr>
+<tr><td>Level 4</td><td>320</td><td>Level 6</td><td>9,320</td></tr>
+<tr><td>Level 5</td><td>400</td><td>Level 7</td><td>11,640</td></tr>
+<tr><td>Level 6</td><td>480</td><td>Level 8</td><td>14,000</td></tr>
+<tr><td>Level 7</td><td>560</td><td>Level 9</td><td>16,400</td></tr>
+<tr><td>Level 8</td><td>640</td><td>–</td><td>–</td></tr>
+<tr><td>Level 9</td><td>720</td><td>–</td><td>–</td></tr>
+</table></div>
+</details>
+
+<details id="compensation-calculator" class="calc">
+<summary>🧮 Compensation calculator</summary>
+<p>Enter the actual losses from the battle report. This calculator uses the compensation table above for internal RoE cases. It does not determine whether an attack violates the rules. Requests must be reasonable and made within 24 hours (rule 7.1). Attacks from outside K344 are not dealt with by the internal court. Under UKP 1.4–1.5, violations must be reported to the kings immediately; the offending clan is not required to pay compensation, and retaliation is subject to the agreement of both kings.</p>
+<form id="cc-form" novalidate>
+<h3>Hero, captains, portals and other losses</h3>
+<div class="calc-grid"><label for="cc-levels"><span>Hero and captain levels (sum of affected levels)</span><span class="rate">1,200 silver per level</span><input id="cc-levels" name="levels" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-portals"><span>Portals lost</span><span class="rate">2,000,000 silver each</span><input id="cc-portals" name="portals" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-gold"><span>Gold lost (units)</span><span class="rate">2,000 silver per unit</span><input id="cc-gold" name="gold" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-tar"><span>Tar lost (units)</span><span class="rate">2,000 silver per unit</span><input id="cc-tar" name="tar" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-siege"><span>Siege engines lost</span><span class="rate">400 silver each</span><input id="cc-siege" name="siege" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-merc"><span>Mercenaries lost</span><span class="rate">400 silver each</span><input id="cc-merc" name="merc" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-fortSilver"><span>Clan forts — silver option</span><span class="rate">100,000,000 silver each</span><input id="cc-fortSilver" name="fortSilver" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-fortRes"><span>Clan forts — resource option</span><span class="rate">30,000,000 resources each</span><input id="cc-fortRes" name="fortRes" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-capital"><span>Clan capital</span><span class="rate">500,000,000 silver each</span><input id="cc-capital" name="capital" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-building"><span>Other clan buildings</span><span class="rate">3,000,000 silver each</span><input id="cc-building" name="building" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></div>
+<p class="small-note">For several affected heroes or captains, add their levels. For gold and tar, the calculator applies the published 1,000 = 2,000,000 rate proportionally; confirm any rounding with the other party or the Court. For each fort, choose silver OR resources, never both. The table does not specify the split of the 30 million resources between the four resource types.</p>
+<h3>Troop losses</h3>
+<div class="table-scroll"><table><thead><tr><th>Level</th><th>Guard / specialist rate (silver)</th><th>Lost guards + specialists</th><th>Monster rate (silver)</th><th>Lost monsters</th></tr></thead><tbody><tr><th scope="row">Level 1</th><td>80</td><td><label for="cc-g1"><span>Quantity</span><input id="cc-g1" name="g1" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td><td>—</td><td>—</td></tr><tr><th scope="row">Level 2</th><td>160</td><td><label for="cc-g2"><span>Quantity</span><input id="cc-g2" name="g2" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td><td>—</td><td>—</td></tr><tr><th scope="row">Level 3</th><td>240</td><td><label for="cc-g3"><span>Quantity</span><input id="cc-g3" name="g3" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td><td>2,600</td><td><label for="cc-m3"><span>Quantity</span><input id="cc-m3" name="m3" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td></tr><tr><th scope="row">Level 4</th><td>320</td><td><label for="cc-g4"><span>Quantity</span><input id="cc-g4" name="g4" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td><td>4,800</td><td><label for="cc-m4"><span>Quantity</span><input id="cc-m4" name="m4" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td></tr><tr><th scope="row">Level 5</th><td>400</td><td><label for="cc-g5"><span>Quantity</span><input id="cc-g5" name="g5" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td><td>7,040</td><td><label for="cc-m5"><span>Quantity</span><input id="cc-m5" name="m5" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td></tr><tr><th scope="row">Level 6</th><td>480</td><td><label for="cc-g6"><span>Quantity</span><input id="cc-g6" name="g6" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td><td>9,320</td><td><label for="cc-m6"><span>Quantity</span><input id="cc-m6" name="m6" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td></tr><tr><th scope="row">Level 7</th><td>560</td><td><label for="cc-g7"><span>Quantity</span><input id="cc-g7" name="g7" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td><td>11,640</td><td><label for="cc-m7"><span>Quantity</span><input id="cc-m7" name="m7" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td></tr><tr><th scope="row">Level 8</th><td>640</td><td><label for="cc-g8"><span>Quantity</span><input id="cc-g8" name="g8" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td><td>14,000</td><td><label for="cc-m8"><span>Quantity</span><input id="cc-m8" name="m8" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td></tr><tr><th scope="row">Level 9</th><td>720</td><td><label for="cc-g9"><span>Quantity</span><input id="cc-g9" name="g9" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td><td>16,400</td><td><label for="cc-m9"><span>Quantity</span><input id="cc-m9" name="m9" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></td></tr></tbody></table></div>
+<h3>Resources to be returned in full</h3>
+<div class="calc-grid"><label for="cc-resWood"><span>Wood</span><input id="cc-resWood" name="resWood" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-resIron"><span>Iron</span><input id="cc-resIron" name="resIron" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-resStone"><span>Stone</span><input id="cc-resStone" name="resStone" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-resFood"><span>Food</span><input id="cc-resFood" name="resFood" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label><label for="cc-resSilver"><span>Silver</span><input id="cc-resSilver" name="resSilver" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label></div>
+<p class="small-note">Enter exact stolen amounts, not their silver equivalent. Silver returned is included once in the silver subtotal. Gold and tar must be entered above, not as resources here.</p>
+<label class="check"><input type="checkbox" id="cc-fee"> <span>Add the 10% Court fee (rule 7.5; only if awarded by the Court)</span></label>
+<div id="cc-error" role="alert" class="warn-text" hidden>Use whole numbers between 0 and 999,999,999,999.</div>
+<div class="result" aria-live="polite">
+<dl>
+<dt>Compensation according to rates (silver)</dt><dd id="cc-tariff" class="notranslate" translate="no">0</dd>
+<dt>Stolen silver to return</dt><dd id="cc-silverreturn" class="notranslate" translate="no">0</dd>
+<dt>Silver award subtotal</dt><dd id="cc-subtotal" class="notranslate" translate="no">0</dd>
+<dt>Court fee (additional)</dt><dd id="cc-court" class="notranslate" translate="no">0</dd>
+<dt class="total">Total silver payable before any gold-mine settlement</dt><dd id="cc-total" class="total notranslate" translate="no">0</dd>
+<dt>Wood to return</dt><dd id="cc-outwood" class="notranslate" translate="no">0</dd>
+<dt>Iron to return</dt><dd id="cc-outiron" class="notranslate" translate="no">0</dd>
+<dt>Stone to return</dt><dd id="cc-outstone" class="notranslate" translate="no">0</dd>
+<dt>Food to return</dt><dd id="cc-outfood" class="notranslate" translate="no">0</dd>
+<dt>Additional fort resources (allocation to be agreed)</dt><dd id="cc-fortresources" class="notranslate" translate="no">0</dd>
+</dl></div>
+<p class="small-note">The Court fee is calculated on the total silver awarded, including returned silver when awarded. Non-silver resource returns and the fort resource alternative are not converted into silver. Check the calculation against the applicable rules and actual Court decision.</p>
+<h3>Optional settlement through gold mines</h3>
+<p>Gold cannot be sent by caravan, but a player-created gold mine can be made available to the recipient. Agree on the handover and the mine location beforehand; the creator must give permission (rule 4.3).</p>
+<p class="small-note">This is an optional settlement proposal, not an additional rule or an automatic right to pay in gold. The calculation uses the compensation table's equivalence of 1,000 gold = 2,000,000 silver (2,000 silver per gold). Both parties must accept the arrangement; if the Court has issued a decision, follow that decision or obtain its approval. Only gold actually collected by the recipient counts towards the agreed settlement. Other resource returns and any Court fee remain unchanged.</p>
+<div class="calc-grid">
+<label for="cc-mineSize"><span>Gold per mine</span><span class="rate">Enter the actual capacity of a player-created mine</span><input id="cc-mineSize" name="mineSize" type="number" min="0" max="999999999999" step="1" value="250" inputmode="numeric" class="notranslate" translate="no"></label>
+<label for="cc-mineCount"><span>Number of mines to hand over</span><span class="rate">Enter 0 for payment in silver only</span><input id="cc-mineCount" name="mineCount" type="number" min="0" max="999999999999" step="1" value="0" inputmode="numeric" class="notranslate" translate="no"></label>
+</div>
+<p id="cc-mine-error" role="alert" class="warn-text" hidden>Enter a positive gold amount per mine if you plan to hand over any mines.</p>
+<div class="result" aria-live="polite">
+<dl>
+<dt>Silver equivalent of one mine</dt><dd id="cc-minevalue" class="notranslate" translate="no">0</dd>
+<dt>Maximum full mines without exceeding the silver award</dt><dd id="cc-minemax" class="notranslate" translate="no">0</dd>
+<dt>Silver remaining if that maximum is used (excluding fee)</dt><dd id="cc-minesuggestrest" class="notranslate" translate="no">0</dd>
+<dt>Gold in the selected mines</dt><dd id="cc-minegold" class="notranslate" translate="no">0</dd>
+<dt>Silver equivalent of selected mines</dt><dd id="cc-minesilver" class="notranslate" translate="no">0</dd>
+<dt>Remaining silver owed to the recipient</dt><dd id="cc-minebalance" class="notranslate" translate="no">0</dd>
+<dt>Excess value above the silver award (if any)</dt><dd id="cc-mineexcess" class="notranslate" translate="no">0</dd>
+<dt class="total">Remaining total silver payment including any Court fee</dt><dd id="cc-minetotal" class="total notranslate" translate="no">0</dd>
+</dl>
+<p id="cc-mine-warning" class="warn-text" role="status" hidden>The selected mines exceed the silver award. Reduce the number or size of the mines, or expressly agree to the excess. It cannot offset the Court fee or other resources.</p>
+</div>
+<p class="small-note">For example, a mine containing 250 gold has an equivalent value of 500,000 silver. Supply the agreed number of mines and pay the remaining silver balance separately. If mine sizes differ, use the total gold as the capacity of one combined entry.</p>
+<div class="actions"><button type="reset">Reset</button><button type="button" id="cc-copy">Copy calculation</button></div><div id="cc-copy-status" role="status"></div>
+</form>
+</details>
+<details class="creator-warning" open>
+<summary>⚠️ Comment from the creator of this page</summary>
+<p><em>Personal safety advice — not an official rule.</em></p>
+<p>Please remember that even during Clash of Thrones (<span class="notranslate protected-term" dir="ltr" translate="no">CoT</span>), attackers from other kingdoms may enter our kingdom when it is open. They are not bound by our internal <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span>, but attackers from kingdoms participating in the <span class="notranslate protected-term" dir="ltr" translate="no">UKP</span> are bound by that agreement. Clan forts and other objects covered by the <span class="notranslate protected-term" dir="ltr" translate="no">UKP</span> remain protected under its rules, including during KvK. Under UKP rule 1.2, attacks and scouting against clan buildings, forts, memorial portals and player-created resources belonging to another participating kingdom are prohibited, unless authorised by the King or under the agreed retaliation procedure. Internally, RoE rule 2.1 prohibits attacks on clan buildings and forts. Event portals are also protected from attacks and scouting by UKP participants outside of <span class="notranslate protected-term" dir="ltr" translate="no">KvK</span>. During <span class="notranslate protected-term" dir="ltr" translate="no">KvK</span>, this protection for event portals only is lifted; it resumes when KvK ends.</p>
+<p><strong>Be especially vigilant after Clash of Kingdoms (<span class="notranslate protected-term" dir="ltr" translate="no">KvK</span>) ends!</strong> If <span class="notranslate protected-term" dir="ltr" translate="no">CoT</span> is still running, attacks within our own kingdom are once again permitted in accordance with the <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span>. You may therefore face attacks from both inside and outside our kingdom at the same time.</p>
+<ul>
+<li>Do not rely solely on the <span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> or <span class="notranslate protected-term" dir="ltr" translate="no">UKP</span> for protection.</li>
+<li>Keep resources below protected limits and pay your gold ingot taxes regularly.</li>
+<li>Close portals you no longer need.</li>
+<li>Move your troops to safety in good time, for example in clan forts protected under the UKP, including during KvK. Consider possible rule breakers, kingdoms outside the pact and authorised exceptions.</li>
+<li>Use a protection shield (bubble) when necessary, especially during extended absences.</li>
+<li>Warn your clan members if you notice hostile activity. For UKP violations, preserve evidence and report them immediately to the kings via clan leadership (UKP 1.4–1.5); do not use the internal RoE compensation process.</li>
+</ul>
+<p><strong><span class="notranslate protected-term" dir="ltr" translate="no">ROE</span> and <span class="notranslate protected-term" dir="ltr" translate="no">UKP</span> are agreed rules of conduct — not protection shields!</strong></p>
+<p>Protect one another and give other kingdoms as little incentive as possible to view our kingdom as a worthwhile target for points and resources.</p>
+</details>
+</div>
+<footer>
+<p>Translations are generated automatically. If a translation is unclear, refer to the English original.</p>
+    Kingdom 344
+  </footer>
+</div>
+<div class="notranslate" style="text-align:center; margin-top:20px;" translate="no">
+<div id="google_translate_element"></div>
+</div>
+<script>
+  // Add a language here; Google supplies the translations dynamically.
+  const languages = [
+    ["en", "🇬🇧 EN (Original)", "English"], ["de", "🇩🇪 DE", "Deutsch"],
+    ["ru", "🇷🇺 RU", "Русский"], ["fr", "🇫🇷 FR", "Français"],
+    ["es", "🇪🇸 ES", "Español"], ["it", "🇮🇹 IT", "Italiano"],
+    ["pt", "🇵🇹 PT", "Português"], ["nl", "🇳🇱 NL", "Nederlands"],
+    ["lb", "🇱🇺 LB", "Lëtzebuergesch"], ["fy", "FY", "Frysk"],
+    ["ga", "🇮🇪 GA", "Gaeilge"], ["gd", "🏴\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F} GD", "Gàidhlig"],
+    ["cy", "🏴\u{E0067}\u{E0062}\u{E0077}\u{E006C}\u{E0073}\u{E007F} CY", "Cymraeg"], ["br", "BR", "Brezhoneg"],
+    ["ca", "CA", "Català"], ["eu", "EU", "Euskara"],
+    ["gl", "GL", "Galego"], ["co", "CO", "Corsu"],
+    ["mt", "🇲🇹 MT", "Malti"], ["uk", "🇺🇦 UK", "Українська"],
+    ["be", "🇧🇾 BE", "Беларуская"], ["pl", "🇵🇱 PL", "Polski"],
+    ["cs", "🇨🇿 CS", "Čeština"], ["sk", "🇸🇰 SK", "Slovenčina"],
+    ["hu", "🇭🇺 HU", "Magyar"], ["ro", "🇷🇴 RO", "Română"],
+    ["hr", "🇭🇷 HR", "Hrvatski"], ["sr", "🇷🇸 SR", "Српски"],
+    ["bs", "🇧🇦 BS", "Bosanski"], ["sl", "🇸🇮 SL", "Slovenščina"],
+    ["mk", "🇲🇰 MK", "Македонски"], ["bg", "🇧🇬 BG", "Български"],
+    ["sq", "🇦🇱 SQ", "Shqip"], ["el", "🇬🇷 EL", "Ελληνικά"],
+    ["tr", "🇹🇷 TR", "Türkçe"], ["hy", "🇦🇲 HY", "Հայերեն"],
+    ["ka", "🇬🇪 KA", "ქართული"], ["az", "🇦🇿 AZ", "Azərbaycanca"],
+    ["os", "OS", "Ирон æвзаг"], ["da", "🇩🇰 DA", "Dansk"],
+    ["sv", "🇸🇪 SV", "Svenska"], ["no", "🇳🇴 NO", "Norsk"],
+    ["is", "🇮🇸 IS", "Íslenska"], ["fo", "🇫🇴 FO", "Føroyskt"],
+    ["fi", "🇫🇮 FI", "Suomi"], ["et", "🇪🇪 ET", "Eesti"],
+    ["lv", "🇱🇻 LV", "Latviešu"], ["lt", "🇱🇹 LT", "Lietuvių"],
+    ["yi", "YI", "ייִדיש"], ["rom", "ROM", "Romani"],
+    ["ar", "🇸🇦 AR", "العربية"], ["ms", "🇲🇾 MS", "Bahasa Melayu"]
+  ];
+  const valid = code => languages.some(item => item[0] === code);
+  const status = document.getElementById('translation-status');
+  const bar = document.getElementById('languageBar');
+  const rules = document.getElementById('rules-container');
+  const sections = [...rules.querySelectorAll('details')];
+  const blocks = sections.flatMap((section, i) => [...section.querySelectorAll('summary,p,li,th,td')].map((el,j) => {
+    el.dataset.searchId = `${i}-${j}`;
+    return {section, id: el.dataset.searchId, original: el.textContent,
+      labels: [...el.querySelectorAll('strong,b')].map((label,k) => {
+        label.dataset.searchLabel = `${i}-${j}-${k}`;
+        return {id: label.dataset.searchLabel, original: label.textContent};
+      })};
+  }));
+  const searchInput = document.getElementById('searchInput');
+  try { searchInput.value = sessionStorage.getItem('roe344-search') || ''; } catch (_) {}
+  let activeLanguage = 'en', pendingLanguage = null;
+  let request = 0, loadFailed = false, widgetStarted = false;
+  const combo = () => document.querySelector('#google_translate_element .goog-te-combo');
+  function cookieLanguage() {
+    const match = document.cookie.match(/(?:^|;\s*)googtrans=\/en\/([^;]+)/);
+    return match && valid(match[1]) ? match[1] : 'en';
+  }
+  function mark(code, busy = false) {
+    if (!busy) {
+      activeLanguage = code;
+      document.querySelector('.container').dir = code === 'ar' ? 'rtl' : 'ltr';
+      document.querySelector('.container').lang = code;
+    }
+    for (const b of bar.querySelectorAll('button')) {
+      const active = b.dataset.lang === code;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', String(active));
+      b.setAttribute('aria-busy', String(active && busy));
+    }
+  }
+  for (const [code, label, name] of languages) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'lang-btn'; b.dataset.lang = code;
+    b.textContent = label; b.title = name; b.setAttribute('aria-label', name);
+    b.addEventListener('click', () => translatePage(code)); bar.append(b);
+  }
+  const preferenceKey = 'roe344-language';
+  function savedLanguage() {
+    try { const code = localStorage.getItem(preferenceKey); if (valid(code)) return code; } catch (_) {}
+    return cookieLanguage();
+  }
+  function saveLanguage(code) { try { localStorage.setItem(preferenceKey, code); } catch (_) {} }
+  mark(cookieLanguage());
+  function clearTranslationCookies() {
+    const parts = location.pathname.split('/').filter(Boolean);
+    const paths = new Set(['/']);
+    let path = '';
+    for (const part of parts) { path += '/' + part; paths.add(path); paths.add(path + '/'); }
+    for (const p of paths) {
+      const expired = 'googtrans=; Max-Age=0; path=' + p;
+      document.cookie = expired;
+      // Host-only cookie: never attempt to set a cookie for github.io.
+    }
+  }
+  function googleTranslateElementInit() {
+    if (widgetStarted) return;
+    try {
+      new google.translate.TranslateElement({pageLanguage:'en',
+        includedLanguages: languages.map(item => item[0]).join(','), autoDisplay:false},
+        'google_translate_element');
+      widgetStarted = true;
+    } catch (e) { loadFailed = true; status.textContent = 'Google Translate could not initialize. Reload or check blocked Google domains.'; }
+  }
+  function translatePage(code) {
+    if (!valid(code)) return;
+    const id = ++request;
+    captureTranslations();
+    saveLanguage(code);
+    if (code === 'en') {
+      clearTranslationCookies(); location.reload(); return;
+    }
+    pendingLanguage = code;
+    sections.forEach(section => section.hidden = false);
+    mark(code, true);
+    status.textContent = 'Loading Google Translate…';
+    const deadline = Date.now() + 15000;
+    function apply() {
+      if (id !== request) return;
+      const select = combo();
+      if (select && [...select.options].some(o => o.value === code)) {
+        clearTranslationCookies();
+        document.cookie = 'googtrans=/en/' + code + '; path=/; SameSite=Lax';
+        select.value = code;
+        select.dispatchEvent(new Event('change', {bubbles:true}));
+        mark(code); status.textContent = '';
+        setTimeout(() => { if (id === request) { pendingLanguage = null; captureTranslations(); filterRules(); } }, 1800);
+        // A selected language is not proof that Google's network request succeeded.
+        setTimeout(() => {
+          if (id === request && !document.documentElement.classList.contains('translated-ltr') && !document.documentElement.classList.contains('translated-rtl'))
+            status.textContent = 'If translation is missing, check whether Google Translate requests are blocked.';
+        }, 8000);
+      } else if (loadFailed || Date.now() >= deadline) {
+        pendingLanguage = null; mark(cookieLanguage());
+        status.textContent = combo() ? 'This language is not available in the current Google Translate widget.' : 'Google Translate is unavailable. Check your browser/network filters, then reload and try again.';
+      } else setTimeout(apply, 200);
+    }
+    apply();
+  }
+  document.addEventListener('change', event => {
+    if (event.target === combo() && valid(event.target.value)) { mark(event.target.value); saveLanguage(event.target.value); }
+  });
+  const sync = setInterval(() => {
+    const select = combo();
+    if (select && valid(select.value) && !bar.querySelector('[aria-busy="true"]')) mark(select.value);
+  }, 1000);
+  const normalize = value => value.normalize('NFC').toLocaleLowerCase();
+  const cacheKey = 'roe344-index-v2-' + blocks.map(b => b.original).join('').length;
+  let translated = {};
+  try { translated = JSON.parse(localStorage.getItem(cacheKey) || '{}'); } catch (_) {}
+  const aliases = [['outlaw','geächtet','geachtet']];
+  function captureTranslations() {
+    if (activeLanguage === 'en' || pendingLanguage || !document.documentElement.classList.contains('translated-ltr') && !document.documentElement.classList.contains('translated-rtl')) return;
+    const index = translated[activeLanguage] ||= {};
+    for (const b of blocks) {
+      const el = rules.querySelector(`[data-search-id="${b.id}"]`);
+      if (el && el.textContent !== b.original) index[b.id] = el.textContent;
+    }
+    try { localStorage.setItem(cacheKey, JSON.stringify(translated)); } catch (_) {}
+  }
+  function repairSpacing() {
+    for (const el of document.querySelectorAll('.protected-term')) {
+      for (const [side, edge] of [['previousSibling','end'],['nextSibling','start']]) {
+        const n = el[side]; if (!n) continue;
+        const t = n.textContent || '';
+        if (!(edge === 'end' ? /[\p{L}\p{N}]$/u : /^[\p{L}\p{N}]/u).test(t)) continue;
+        if (edge === 'end') el.before(document.createTextNode(' ')); else el.after(document.createTextNode(' '));
+      }
+    }
+  }
+  const statusWords = {en:['match','matches','sections'],de:['Treffer','Treffer','Abschnitte'],fr:['résultat','résultats','sections'],ru:['совпадение','совпадений','разделов'],uk:['збіг','збігів','розділів'],es:['coincidencia','coincidencias','secciones'],pt:['resultado','resultados','seções'],tr:['eşleşme','eşleşme','bölüm'],it:['risultato','risultati','sezioni'],el:['αποτέλεσμα','αποτελέσματα','ενότητες'],pl:['wynik','wyniki','sekcji'],nl:['treffer','treffers','secties'],ar:['نتيجة','نتائج','أقسام'],ro:['rezultat','rezultate','secțiuni'],ms:['padanan','padanan','bahagian'],hr:['rezultat','rezultata','odjeljaka'],hu:['találat','találat','szakasz']};
+  function occurrences(value, query) {
+    const result = []; let start = 0, index;
+    while ((index = normalize(value).indexOf(query, start)) !== -1) {
+      result.push(index); start = index + query.length;
+    }
+    return result;
+  }
+  function addRanges(el, query, ranges) {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = []; let node, offset = 0;
+    while ((node = walker.nextNode())) {
+      nodes.push({node, start:offset, end:offset+node.length}); offset += node.length;
+    }
+    const value = nodes.map(n => n.node.data).join('');
+    const hits = occurrences(value, query);
+    for (const index of hits) {
+      const first = nodes.find(n => n.end > index);
+      const length = query.startsWith("geächtet") || query.startsWith("geachtet") ? (value.slice(index).match(/^[\p{L}]+/u)?.[0].length || query.length) : query.length;
+      const last = nodes.find(n => n.end >= index + length);
+      if (!first || !last) continue;
+      const range = document.createRange();
+      range.setStart(first.node,index-first.start);
+      range.setEnd(last.node,index+length-last.start); ranges.push(range);
+    }
+    return hits.length;
+  }
+  let previousQuery = '';
+  function filterRules(userInput = false) {
+    const query = normalize(searchInput.value.trim());
+    const terms = aliases.find(group => group.some(t => query === t || (t.startsWith('ge') && query.startsWith(t)))) || [query];
+    try { sessionStorage.setItem('roe344-search',searchInput.value); } catch (_) {}
+    rules.querySelectorAll('.search-context').forEach(el => el.classList.remove('search-context'));
+    const ranges = [], matched = new Set(); let count = 0;
+    const supportsRanges = !!(window.CSS && CSS.highlights && window.Highlight);
+    if (supportsRanges) CSS.highlights.delete('roe-search');
+    if (query) for (const block of blocks) {
+      const el = rules.querySelector(`[data-search-id="${block.id}"]`);
+      if (!el) continue;
+      const sourceHits = Math.max(...terms.map(t => occurrences(block.original,t).length));
+      const visibleHits = terms.reduce((n,t) => n + addRanges(el,t,ranges),0);
+      const cachedHits = Math.max(0,...Object.values(translated).map(idx => Math.max(...terms.map(t => occurrences(idx[block.id] || '',t).length))));
+      if (!sourceHits && !visibleHits && !cachedHits) continue;
+      matched.add(block.section); count += Math.max(sourceHits,visibleHits,cachedHits);
+      let mapped = 0;
+      if (sourceHits > visibleHits) for (const label of block.labels) {
+        if (!terms.some(t => occurrences(label.original,t).length)) continue;
+        const target = el.querySelector(`[data-search-label="${label.id}"]`);
+        if (target && !terms.some(t => occurrences(target.textContent,t).length)) {
+          const range = document.createRange(); range.selectNodeContents(target); ranges.push(range); mapped++;
+        }
+      }
+      if (!supportsRanges || Math.max(sourceHits,cachedHits) > visibleHits + mapped) el.classList.add('search-context');
+    }
+    if (supportsRanges && ranges.length) CSS.highlights.set('roe-search',new Highlight(...ranges));
+    for (const section of sections) {
+      section.hidden = !!query && !matched.has(section);
+      if (query && matched.has(section) && (userInput && query !== previousQuery || !previousQuery)) section.open = true;
+    }
+    const words = statusWords[activeLanguage] || statusWords.en;
+    document.getElementById('search-status').textContent = query ? `${count} ${words[count === 1 ? 0 : 1]} · ${matched.size} / ${sections.length} ${words[2]}` : '';
+    previousQuery = query;
+  }
+  let filterTimer;
+  new MutationObserver(() => {
+    clearTimeout(filterTimer); filterTimer = setTimeout(() => { repairSpacing(); captureTranslations(); filterRules(); },250);
+  }).observe(rules, {childList:true, characterData:true, subtree:true});
+  repairSpacing(); filterRules();
+  const script = document.createElement('script');
+  script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+  script.async = true;
+  script.onerror = () => { loadFailed = true; status.textContent = 'Google Translate could not load. Check your browser/network filters.'; };
+  document.body.appendChild(script);
+  const preferred = savedLanguage();
+  if (preferred !== 'en') translatePage(preferred);
+</script>
+
+<script>
+(() => {
+ const form=document.getElementById('cc-form'), fee=document.getElementById('cc-fee');
+ const rates={levels:1200n,portals:2000000n,gold:2000n,tar:2000n,siege:400n,merc:400n,fortSilver:100000000n,capital:500000000n,building:3000000n};
+ for(let i=1;i<=9;i++)rates['g'+i]=BigInt(i*80);
+ [2600,4800,7040,9320,11640,14000,16400].forEach((rate,i)=>rates['m'+(i+3)]=BigInt(rate));
+ const goldRate=rates.gold;
+ const originalOutputs=['tariff','silverreturn','subtotal','court','total','outwood','outiron','outstone','outfood','fortresources'];
+ const mineOutputs=['minevalue','minemax','minesuggestrest','minegold','minesilver','minebalance','mineexcess','minetotal'];
+ let values={};
+ const el=id=>document.getElementById('cc-'+id);
+ const put=(id,v)=>{const s=v.toLocaleString('en-US');if(el(id).textContent!==s)el(id).textContent=s;};
+ function calculate(){
+   let valid=true; const v={};
+   for(const input of form.querySelectorAll('input[type=number]')){
+     const raw=input.value.trim(),ok=!input.validity.badInput&&(!raw||(/^\d+$/.test(raw)&&BigInt(raw)<=999999999999n));
+     input.setAttribute('aria-invalid',String(!ok)); if(!ok)valid=false;
+     v[input.name]=ok&&raw?BigInt(raw):0n;
+   }
+   el('error').hidden=valid;
+   const mineValid=v.mineCount===0n||v.mineSize>0n;
+   el('mine-error').hidden=mineValid||!valid;
+   el('mine-warning').hidden=true;
+   if(!valid){for(const k of [...originalOutputs,...mineOutputs])el(k).textContent='—';values={};return;}
+   const tariff=Object.entries(rates).reduce((sum,[k,r])=>sum+v[k]*r,0n);
+   const subtotal=tariff+v.resSilver, court=fee.checked?subtotal/10n:0n;
+   const tenth=fee.checked?subtotal%10n:0n;
+   values={tariff,silverreturn:v.resSilver,subtotal,court,total:subtotal+court,outwood:v.resWood,outiron:v.resIron,outstone:v.resStone,outfood:v.resFood,fortresources:v.fortRes*30000000n};
+   for(const [k,n] of Object.entries(values))put(k,n);
+   if(tenth){el('court').textContent=court.toLocaleString('en-US')+'.'+tenth;el('total').textContent=(subtotal+court).toLocaleString('en-US')+'.'+tenth;}
+   if(!mineValid){for(const k of mineOutputs)el(k).textContent='—';return;}
+   const minevalue=v.mineSize*goldRate;
+   const minemax=minevalue>0n?subtotal/minevalue:0n;
+   const minesuggestrest=subtotal-minemax*minevalue;
+   const minegold=v.mineCount*v.mineSize, minesilver=minegold*goldRate;
+   const minebalance=subtotal>minesilver?subtotal-minesilver:0n;
+   const mineexcess=minesilver>subtotal?minesilver-subtotal:0n;
+   Object.assign(values,{minevalue,minemax,minesuggestrest,minegold,minesilver,minebalance,mineexcess,minetotal:minebalance+court});
+   for(const k of mineOutputs)put(k,values[k]);
+   if(tenth)el('minetotal').textContent=(minebalance+court).toLocaleString('en-US')+'.'+tenth;
+   el('mine-warning').hidden=mineexcess===0n;
+ }
+ form.addEventListener('input',calculate);form.addEventListener('reset',()=>setTimeout(calculate,0));form.addEventListener('submit',e=>e.preventDefault());
+ el('copy').addEventListener('click',async()=>{
+   if(!Object.keys(values).length||!Object.hasOwn(values,'minetotal'))return;
+   const text=['K344 Compensation calculation',...Array.from(form.querySelectorAll('input[type=number]')).filter(i=>Number(i.value)>0).map(i=>{const row=i.closest('tr');return (row?row.querySelector('th').textContent+' '+(i.name[0]==='g'?'guards/specialists':'monsters'):i.closest('label').querySelector('span').textContent)+': '+i.value;}),...originalOutputs.map(k=>el(k).previousElementSibling.textContent+': '+el(k).textContent),...mineOutputs.filter(k=>Object.hasOwn(values,k)).map(k=>el(k).previousElementSibling.textContent+': '+el(k).textContent),...(values.mineexcess>0n?[el('mine-warning').textContent]:[])].join('\n');
+   try{await navigator.clipboard.writeText(text);el('copy-status').textContent='Copied.';}catch{const t=document.createElement('textarea');t.value=text;form.append(t);t.select();try{if(!document.execCommand('copy'))throw Error('copy failed');el('copy-status').textContent='Copied.';}catch{el('copy-status').textContent='Copy the selected text manually.';return;}t.remove();}
+ });calculate();
+})();
+</script>
+</body>
+</html>
